@@ -80,7 +80,7 @@ export function MonthCalendar({
                   <span
                     key={status}
                     className={cn(
-                      "flex h-6 items-center justify-center truncate rounded-md px-1 text-[11px] font-medium whitespace-nowrap xl:text-xs",
+                      "flex min-h-6 items-center justify-center rounded-md px-1 py-0.5 text-center text-[11px] font-medium break-words xl:text-xs",
                       STATUS_STYLES[status],
                     )}
                   >
