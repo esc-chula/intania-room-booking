@@ -16,6 +16,10 @@ bun run dev
 
 Open http://localhost:3000 for an index of every screen.
 
+## Picking up work
+
+Work is tracked as GitHub issues. Open the [`sprint-0` issues](https://github.com/esc-chula/intania-room-booking/issues?q=is%3Aissue+is%3Aopen+label%3Asprint-0), pick one whose "Blocked by" is clear, and assign it to yourself so the team knows it is taken. Then follow [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Commands
 
 | Command              | What it does                                         |
