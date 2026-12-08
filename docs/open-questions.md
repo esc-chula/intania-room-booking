@@ -53,6 +53,16 @@ Decisions the team needs before, or while, building. Add new ones here. When one
 | 19  | PDPA scope: delete, anonymise or archive, the trigger, and what to keep for statistics                                                                                        | Epic 6 story 1                 |
 | 20  | Epic 3 story 2's notes mention advance limits of 7 days for students and 30 for กวศ, and Epic 1 story 2 a hard 14 days. Do the shorter limits only apply to Meeting and More? | Epic 1 story 2, Epic 3 story 2 |
 
+## Desktop layout (ADR 0003)
+
+Raised by [ADR 0003](adr/0003-desktop-layout.md): desktop renders the 1920 design scaled to fit.
+
+| #   | Question                                                                                                                                          | Owner | Assumption until answered                                      |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | -------------------------------------------------------------- |
+| 31  | The viewport width that switches desktop (the scaled 1920 canvas) to the mobile fluid layout.                                                     | TBD   | A Tailwind breakpoint, `lg` (1024px) or `xl` (1280px). Not set |
+| 32  | Are the readability and 44px touch-target rules (responsive-design.md rules 4 and 5) waived on the scaled desktop canvas, and down to what scale? | TBD   | The rules hold until the build decides otherwise               |
+| 33  | Which build option for the desktop canvas, the CSS transform or the iframe?                                                                       | TBD   | Decided in the implementation pull request                     |
+
 ## Answered
 
 None yet.
