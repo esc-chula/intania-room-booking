@@ -2,7 +2,7 @@
 
 import { useId, useState, type KeyboardEvent } from "react";
 import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
-import { fieldClass } from "@/components/ui/field";
+import { FIELD_POPUP_OFFSET, fieldClass } from "@/components/ui/field";
 import {
   Popover,
   PopoverContent,
@@ -89,7 +89,11 @@ export function DatePickerField({
           {value ? formatThaiDate(value) : "เลือกวันที่"}
           <Calendar aria-hidden className="size-4 shrink-0 text-primary" />
         </PopoverTrigger>
-        <PopoverContent aria-label={label} className="w-72 space-y-2">
+        <PopoverContent
+          sideOffset={FIELD_POPUP_OFFSET}
+          aria-label={label}
+          className="w-72 space-y-2"
+        >
           <div className="flex items-center justify-between gap-2">
             <button
               type="button"

@@ -4,7 +4,11 @@ import { ChevronDown, Search } from "lucide-react";
 import { CheckboxList } from "@/components/checkbox-list";
 import { DatePickerField } from "@/components/date-picker-field";
 import { Button } from "@/components/ui/button";
-import { chevronClass, fieldClass } from "@/components/ui/field";
+import {
+  chevronClass,
+  FIELD_POPUP_OFFSET,
+  fieldClass,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
   Popover,
@@ -93,7 +97,7 @@ export function SearchPanel({
                 </span>
                 <ChevronDown aria-hidden className={chevronClass} />
               </PopoverTrigger>
-              <PopoverContent className="w-64">
+              <PopoverContent sideOffset={FIELD_POPUP_OFFSET} className="w-64">
                 <CheckboxList
                   options={EQUIPMENT.map((item) => ({
                     value: item,

@@ -3,7 +3,11 @@
 import * as React from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { Select as SelectPrimitive } from "radix-ui";
-import { chevronClass, fieldClass } from "@/components/ui/field";
+import {
+  chevronClass,
+  FIELD_POPUP_OFFSET,
+  fieldClass,
+} from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 
 export type SelectOption = { value: string; label: string };
@@ -42,7 +46,7 @@ function Select({
       <SelectPrimitive.Portal>
         <SelectPrimitive.Content
           position="popper"
-          sideOffset={4}
+          sideOffset={FIELD_POPUP_OFFSET}
           className="z-50 max-h-[min(20rem,var(--radix-select-content-available-height))] min-w-[calc(var(--radix-select-trigger-width)/var(--canvas-scale,1))] canvas-zoom overflow-hidden rounded-sm border bg-popover text-popover-foreground shadow-lg"
         >
           <SelectPrimitive.Viewport className="space-y-0.5 p-1">
