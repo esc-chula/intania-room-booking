@@ -62,6 +62,7 @@ export function BookingSlots({
     <Panel
       title="ห้องและเวลาที่เลือก"
       description={info.description || `${entries.length} ห้อง • ${info.label}`}
+      className="space-y-5 [&_h2+p]:mt-1.5"
     >
       {pattern === "weekly" ? (
         <div className="space-y-2" role="group" aria-label="วันที่ใช้งาน">
@@ -89,112 +90,129 @@ export function BookingSlots({
         </div>
       ) : null}
 
-      {custom ? <p className="text-base font-semibold">รายการ</p> : null}
-      {entries.length === 0 ? (
-        <p className="text-sm text-muted-foreground">ยังไม่ได้เลือกห้อง</p>
-      ) : (
-        entries.map((entry, index) => {
-          const invalid = errors[index] !== null;
-          // Rows under the first read as a table on desktop, without labels.
-          const labelClassName = index > 0 ? "lg:sr-only" : undefined;
-          // Offer the longest day of the booking; the error covers the others.
-          const dates = datesToCheck(entry, draft);
-          const date = dates.find((day) => !isWeekend(day)) ?? entry.date;
-          return (
-            <div
-              // Rows have no identity of their own; the fields are controlled.
-              key={index}
-              className={cn(
-                "grid gap-4 md:grid-cols-2",
-                pattern === "single"
-                  ? "lg:grid-cols-4"
-                  : custom
-                    ? "rounded-lg border p-3 lg:grid-cols-[repeat(5,minmax(0,1fr))_auto] lg:items-end lg:border-0 lg:p-0"
-                    : "lg:grid-cols-5",
-              )}
-            >
-              <SelectField
-                label="ห้อง"
-                labelClassName={labelClassName}
-                aria-invalid={invalid}
-                value={entry.roomId}
-                onValueChange={(roomId) => update(index, { roomId })}
-                options={SAMPLE_ROOMS.map((room) => ({
-                  value: room.id,
-                  label: room.name,
-                }))}
-              />
-              <DatePickerField
-                label={
-                  pattern === "single" ? "วันที่ใช้งาน" : "วันที่เริ่มใช้งาน"
-                }
-                labelClassName={labelClassName}
-                invalid={invalid}
-                value={entry.date}
-                min={earliestBookingDate(today)}
-                onChange={(value) => update(index, { date: value })}
-              />
-              {pattern !== "single" ? (
-                <DatePickerField
-                  label="วันที่สิ้นสุดใช้งาน"
-                  labelClassName={labelClassName}
-                  invalid={invalid}
-                  value={entry.endDate}
-                  min={entry.date}
-                  onChange={(value) => update(index, { endDate: value })}
-                />
-              ) : null}
-              <TimeFields
-                value={{ date, start: entry.start, end: entry.end }}
-                invalid={invalid}
-                labelClassName={labelClassName}
-                onChange={({ start, end }) =>
-                  update(index, {
-                    ...(start && { start }),
-                    ...(end && { end }),
-                  })
-                }
-              />
-              {custom ? (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label={`ลบรายการที่ ${index + 1}`}
-                  className="justify-self-end lg:size-11"
-                  onClick={() =>
-                    onChange({
-                      ...draft,
-                      rows: draft.rows.filter((_, i) => i !== index),
-                    })
-                  }
+      <div className="space-y-2">
+        {custom ? <p className="text-base font-semibold">รายการ</p> : null}
+        <div className="space-y-3">
+          {entries.length === 0 ? (
+            <p className="text-sm text-muted-foreground">ยังไม่ได้เลือกห้อง</p>
+          ) : (
+            entries.map((entry, index) => {
+              const invalid = errors[index] !== null;
+              // Rows under the first read as a table on desktop, without labels.
+              const labelClassName = index > 0 ? "lg:sr-only" : undefined;
+              // Offer the longest day of the booking; the error covers the others.
+              const dates = datesToCheck(entry, draft);
+              const date = dates.find((day) => !isWeekend(day)) ?? entry.date;
+              return (
+                <div
+                  // Rows have no identity of their own; the fields are controlled.
+                  key={index}
+                  className={cn(
+                    "grid gap-4 md:grid-cols-2 lg:gap-x-5",
+                    pattern === "single"
+                      ? "lg:grid-cols-4"
+                      : custom
+                        ? "rounded-lg border p-3 lg:grid-cols-[repeat(5,minmax(0,1fr))_auto] lg:items-end lg:border-0 lg:p-0"
+                        : "lg:grid-cols-5",
+                  )}
                 >
-                  <Trash2 aria-hidden />
-                </Button>
-              ) : null}
+                  <SelectField
+                    label="ห้อง"
+                    labelClassName={labelClassName}
+                    aria-invalid={invalid}
+                    className="pr-6"
+                    value={entry.roomId}
+                    onValueChange={(roomId) => update(index, { roomId })}
+                    options={SAMPLE_ROOMS.map((room) => ({
+                      value: room.id,
+                      label: room.name,
+                    }))}
+                  />
+                  <DatePickerField
+                    label={
+                      pattern === "single"
+                        ? "วันที่ใช้งาน"
+                        : "วันที่เริ่มใช้งาน"
+                    }
+                    labelClassName={labelClassName}
+                    invalid={invalid}
+                    className="text-base"
+                    value={entry.date}
+                    min={earliestBookingDate(today)}
+                    onChange={(value) => update(index, { date: value })}
+                  />
+                  {pattern !== "single" ? (
+                    <DatePickerField
+                      label="วันที่สิ้นสุดใช้งาน"
+                      labelClassName={labelClassName}
+                      invalid={invalid}
+                      className="text-base"
+                      value={entry.endDate}
+                      min={entry.date}
+                      onChange={(value) => update(index, { endDate: value })}
+                    />
+                  ) : null}
+                  <TimeFields
+                    value={{ date, start: entry.start, end: entry.end }}
+                    invalid={invalid}
+                    labelClassName={labelClassName}
+                    className="pr-6"
+                    onChange={({ start, end }) =>
+                      update(index, {
+                        ...(start && { start }),
+                        ...(end && { end }),
+                      })
+                    }
+                  />
+                  {custom ? (
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      aria-label={`ลบรายการที่ ${index + 1}`}
+                      // A block of its own, as tall as the fields beside it.
+                      className="size-11.5 justify-self-end rounded-sm border-field-border bg-card shadow-none lg:size-11.5 dark:border-field-border dark:bg-card"
+                      onClick={() =>
+                        onChange({
+                          ...draft,
+                          rows: draft.rows.filter((_, i) => i !== index),
+                        })
+                      }
+                    >
+                      <Trash2 aria-hidden />
+                    </Button>
+                  ) : null}
+                </div>
+              );
+            })
+          )}
+
+          {[...new Set(errors.filter((error) => error !== null))].map(
+            (error) => (
+              <p
+                key={error}
+                role="alert"
+                className="flex items-center gap-3 rounded-lg bg-secondary p-4 text-sm font-semibold"
+              >
+                <Info aria-hidden className="size-5 shrink-0 text-primary" />
+                {error}
+              </p>
+            ),
+          )}
+
+          {custom ? (
+            <div className="flex justify-end">
+              <Button
+                variant="outline"
+                className="h-11.5 w-34 gap-3 rounded-sm bg-card shadow-none lg:h-11.5 dark:border-border dark:bg-card"
+                onClick={onAddRow}
+              >
+                <Plus aria-hidden className="text-primary" />
+                เพิ่มรายการ
+              </Button>
             </div>
-          );
-        })
-      )}
-
-      {[...new Set(errors.filter((error) => error !== null))].map((error) => (
-        <p
-          key={error}
-          role="alert"
-          className="flex items-center gap-3 rounded-lg bg-secondary p-3 text-sm font-medium"
-        >
-          <Info aria-hidden className="size-4 shrink-0 text-primary" />
-          {error}
-        </p>
-      ))}
-
-      {custom ? (
-        <div className="flex justify-end">
-          <Button variant="outline" className="bg-card" onClick={onAddRow}>
-            <Plus aria-hidden />
-            เพิ่มรายการ
-          </Button>
+          ) : null}
         </div>
-      ) : null}
+      </div>
     </Panel>
   );
 }

@@ -27,6 +27,7 @@ type DatePickerFieldProps = {
   min?: string;
   invalid?: boolean;
   labelClassName?: string;
+  className?: string;
 };
 
 const ARROW_STEPS: Record<string, number> = {
@@ -56,6 +57,7 @@ export function DatePickerField({
   min,
   invalid,
   labelClassName,
+  className,
 }: DatePickerFieldProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -84,7 +86,7 @@ export function DatePickerField({
         <PopoverTrigger
           id={id}
           type="button"
-          className={cn(fieldClass, invalid && "border-primary")}
+          className={cn(fieldClass, invalid && "border-primary", className)}
         >
           {value ? formatThaiDate(value) : "เลือกวันที่"}
           <Calendar aria-hidden className="size-4 shrink-0 text-primary" />

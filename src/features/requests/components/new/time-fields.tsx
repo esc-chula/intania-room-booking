@@ -31,11 +31,13 @@ export function TimeFields({
   onChange,
   invalid,
   labelClassName,
+  className,
 }: {
   value: TimeSlot;
   onChange: (changes: Partial<TimeSlot>) => void;
   invalid?: boolean;
   labelClassName?: string;
+  className?: string;
 }) {
   const slots = timeSlots(value.date);
   // Keep a time the new date no longer offers, so the field does not silently
@@ -52,6 +54,7 @@ export function TimeFields({
         value={value.start}
         aria-invalid={invalid}
         labelClassName={labelClassName}
+        className={className}
         onValueChange={(start) => onChange({ start })}
         options={options(value.start)}
       />
@@ -60,6 +63,7 @@ export function TimeFields({
         value={value.end}
         aria-invalid={invalid}
         labelClassName={labelClassName}
+        className={className}
         onValueChange={(end) => onChange({ end })}
         options={options(value.end)}
       />
