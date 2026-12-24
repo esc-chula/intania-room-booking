@@ -14,7 +14,7 @@ import {
   saveDraft,
   type Draft,
 } from "../../lib/draft";
-import { RoomStep } from "./room-step";
+import { RoomStep } from "./room-step/room-step";
 import { STEPS, Stepper } from "./stepper";
 
 const NEXT_LABELS = ["ถัดไป: ข้อมูลผู้จอง", "ถัดไป: ตรวจสอบข้อมูล"];

@@ -1,7 +1,7 @@
 import { DoorOpen, Info, Plus, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { Room } from "../../lib/sample-rooms";
-import { Panel } from "./panel";
+import type { Room } from "../../../lib/sample-rooms";
+import { Panel } from "../panel";
 
 export function RoomDetails({
   room,

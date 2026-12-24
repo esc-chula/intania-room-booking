@@ -2,7 +2,7 @@ import { LocationStatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import type { LocationStatus } from "@/domain/booking";
 import { cn } from "@/lib/utils";
-import type { Room } from "../../lib/sample-rooms";
+import type { Room } from "../../../lib/sample-rooms";
 
 const HINTS: Record<LocationStatus, string> = {
   vacant: "เลือกห้องเพื่อทำคำขอต่อได้",

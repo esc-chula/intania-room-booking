@@ -10,10 +10,10 @@ import {
   type Draft,
   type Entry,
   type Pattern,
-} from "../../lib/draft";
-import { SAMPLE_ROOMS, type Room } from "../../lib/sample-rooms";
+} from "../../../lib/draft";
+import { SAMPLE_ROOMS, type Room } from "../../../lib/sample-rooms";
 import { BookingSlots } from "./booking-slots";
-import { Panel } from "./panel";
+import { Panel } from "../panel";
 import { RoomDetails } from "./room-details";
 import { RoomList } from "./room-list";
 import { SearchPanel } from "./search-panel";

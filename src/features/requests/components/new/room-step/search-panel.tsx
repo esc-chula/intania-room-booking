@@ -13,9 +13,9 @@ import {
 import { slotError } from "@/domain/booking-rules";
 import { addDays, formatThaiShortDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
-import type { Filters } from "../../lib/draft";
-import { BUILDINGS, EQUIPMENT } from "../../lib/sample-rooms";
-import { Panel } from "./panel";
+import type { Filters } from "../../../lib/draft";
+import { BUILDINGS, EQUIPMENT } from "../../../lib/sample-rooms";
+import { Panel } from "../panel";
 import { SelectField, TimeFields } from "./time-fields";
 
 export function SearchPanel({
