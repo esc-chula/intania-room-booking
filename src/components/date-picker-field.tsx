@@ -2,7 +2,6 @@
 
 import { useId, useState, type KeyboardEvent } from "react";
 import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
-import { FIELD_POPUP_OFFSET, fieldClass } from "@/components/ui/field";
 import {
   Popover,
   PopoverContent,
@@ -86,15 +85,22 @@ export function DatePickerField({
         <PopoverTrigger
           id={id}
           type="button"
-          className={cn(fieldClass, invalid && "border-primary", className)}
+          className={cn(
+            "group flex h-11.5 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-sm border border-field-border bg-card px-3 text-left text-sm outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-primary data-[state=open]:ring-2 data-[state=open]:ring-primary data-[state=open]:ring-offset-2",
+            invalid && "border-primary",
+            className,
+          )}
         >
           {value ? formatThaiDate(value) : "เลือกวันที่"}
           <Calendar aria-hidden className="size-4 shrink-0 text-primary" />
         </PopoverTrigger>
         <PopoverContent
-          sideOffset={FIELD_POPUP_OFFSET}
+          sideOffset={6}
           aria-label={label}
-          className="w-72 space-y-2"
+          className={cn(
+            "w-72 space-y-2",
+            "[&_button:not(:disabled)]:cursor-pointer [&_label[for]]:cursor-pointer",
+          )}
         >
           <div className="flex items-center justify-between gap-2">
             <button

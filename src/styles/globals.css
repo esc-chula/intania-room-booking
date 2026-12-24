@@ -159,15 +159,6 @@
     @apply border-border outline-ring/50;
   }
 
-  /* Tailwind v4 leaves buttons with the arrow cursor. */
-  button:not(:disabled),
-  [role="button"]:not([aria-disabled="true"]),
-  select:not(:disabled),
-  label[for],
-  summary {
-    cursor: pointer;
-  }
-
   body {
     @apply bg-background font-sans text-foreground;
   }

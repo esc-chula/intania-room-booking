@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { earliestBookingDate } from "@/domain/booking-rules";
 import { todayInBangkok } from "@/lib/dates";
 import {
@@ -54,7 +55,12 @@ export function NewRequestForm() {
   };
 
   return (
-    <div className="space-y-4 lg:space-y-6">
+    <div
+      className={cn(
+        "space-y-4 lg:space-y-6",
+        "[&_button:not(:disabled)]:cursor-pointer [&_label[for]]:cursor-pointer",
+      )}
+    >
       <header className="space-y-1.5">
         <p className="text-[13px] font-medium text-primary">การจองห้อง</p>
         <h1 className="text-2xl font-semibold text-selected md:text-3xl">

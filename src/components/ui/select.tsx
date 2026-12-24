@@ -3,11 +3,6 @@
 import * as React from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { Select as SelectPrimitive } from "radix-ui";
-import {
-  chevronClass,
-  FIELD_POPUP_OFFSET,
-  fieldClass,
-} from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 
 export type SelectOption = { value: string; label: string };
@@ -33,20 +28,23 @@ function Select({
     <SelectPrimitive.Root value={value} onValueChange={onValueChange}>
       <SelectPrimitive.Trigger
         data-slot="select"
-        className={cn(fieldClass, className)}
+        className={cn(
+          "group flex h-11.5 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-sm border border-field-border bg-card px-3 text-left text-sm outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-primary data-[state=open]:ring-2 data-[state=open]:ring-primary data-[state=open]:ring-offset-2",
+          className,
+        )}
         {...props}
       >
         <span className="truncate">
           <SelectPrimitive.Value />
         </span>
         <SelectPrimitive.Icon asChild>
-          <ChevronDown className={chevronClass} />
+          <ChevronDown className="size-4 shrink-0 opacity-50 transition-transform group-data-[state=open]:rotate-180" />
         </SelectPrimitive.Icon>
       </SelectPrimitive.Trigger>
       <SelectPrimitive.Portal>
         <SelectPrimitive.Content
           position="popper"
-          sideOffset={FIELD_POPUP_OFFSET}
+          sideOffset={6}
           className="z-50 max-h-[min(20rem,var(--radix-select-content-available-height))] min-w-[calc(var(--radix-select-trigger-width)/var(--canvas-scale,1))] canvas-zoom overflow-hidden rounded-sm border bg-popover text-popover-foreground shadow-lg"
         >
           <SelectPrimitive.Viewport className="space-y-0.5 p-1">

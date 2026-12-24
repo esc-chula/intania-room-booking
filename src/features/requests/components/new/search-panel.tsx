@@ -4,11 +4,6 @@ import { ChevronDown, Search } from "lucide-react";
 import { CheckboxList } from "@/components/checkbox-list";
 import { DatePickerField } from "@/components/date-picker-field";
 import { Button } from "@/components/ui/button";
-import {
-  chevronClass,
-  FIELD_POPUP_OFFSET,
-  fieldClass,
-} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
   Popover,
@@ -69,7 +64,7 @@ export function SearchPanel({
               onChange={(event) => set({ minCapacity: event.target.value })}
               // 16px on phones, or iOS zooms the page on focus.
               className={cn(
-                fieldClass,
+                "group flex h-11.5 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-sm border border-field-border bg-card px-3 text-left text-sm outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-primary data-[state=open]:ring-2 data-[state=open]:ring-primary data-[state=open]:ring-offset-2",
                 "text-base font-normal lg:h-11.5 lg:text-sm",
               )}
             />
@@ -91,13 +86,25 @@ export function SearchPanel({
           <div className="space-y-2">
             <p className="text-sm leading-6 font-medium">อุปกรณ์</p>
             <Popover>
-              <PopoverTrigger aria-label="อุปกรณ์" className={fieldClass}>
+              <PopoverTrigger
+                aria-label="อุปกรณ์"
+                className="group flex h-11.5 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-sm border border-field-border bg-card px-3 text-left text-sm outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-primary data-[state=open]:ring-2 data-[state=open]:ring-primary data-[state=open]:ring-offset-2"
+              >
                 <span className="truncate">
                   {value.equipment.join(", ") || "ไม่ระบุ"}
                 </span>
-                <ChevronDown aria-hidden className={chevronClass} />
+                <ChevronDown
+                  aria-hidden
+                  className="size-4 shrink-0 opacity-50 transition-transform group-data-[state=open]:rotate-180"
+                />
               </PopoverTrigger>
-              <PopoverContent sideOffset={FIELD_POPUP_OFFSET} className="w-64">
+              <PopoverContent
+                sideOffset={6}
+                className={cn(
+                  "w-64",
+                  "[&_button:not(:disabled)]:cursor-pointer [&_label[for]]:cursor-pointer",
+                )}
+              >
                 <CheckboxList
                   options={EQUIPMENT.map((item) => ({
                     value: item,
