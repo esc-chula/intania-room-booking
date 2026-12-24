@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { Info, Plus, Users } from "lucide-react";
+import { DoorOpen, Info, Plus, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Room } from "../../lib/sample-rooms";
 import { Panel } from "./panel";
@@ -19,15 +18,13 @@ export function RoomDetails({
         </p>
       ) : (
         <>
-          {/* The photo from the design file, until rooms have their own. */}
-          <Image
-            src="/sample-room.jpg"
-            alt=""
-            width={1376}
-            height={768}
-            sizes="(min-width: 1024px) 352px, 100vw"
-            className="aspect-[352/190] w-full rounded-md object-cover"
-          />
+          {/* Stands in until rooms have photos of their own. */}
+          <div
+            aria-hidden
+            className="grid aspect-[352/190] w-full place-items-center rounded-md bg-muted"
+          >
+            <DoorOpen className="size-12 text-muted-foreground" />
+          </div>
           <h3 className="font-semibold">{room.name}</h3>
           <p className="text-sm text-caption">
             {room.building} ชั้น {room.floor}
