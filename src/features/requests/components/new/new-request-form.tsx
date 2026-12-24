@@ -55,7 +55,7 @@ export function NewRequestForm() {
 
   return (
     <div className="space-y-4 lg:space-y-6">
-      <header>
+      <header className="space-y-1">
         <p className="text-sm font-medium text-primary">การจองห้อง</p>
         <h1 className="text-2xl font-bold md:text-3xl">สร้างคำขอใหม่</h1>
         <p className="text-sm text-muted-foreground">

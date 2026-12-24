@@ -11,6 +11,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { slotError } from "@/domain/booking-rules";
+import { addDays, formatThaiShortDate } from "@/lib/dates";
 import type { Filters } from "../../lib/draft";
 import { BUILDINGS, EQUIPMENT } from "../../lib/sample-rooms";
 import { Panel } from "./panel";
@@ -114,7 +115,8 @@ export function SearchPanel({
           </p>
         ) : (
           <p className="text-sm text-muted-foreground">
-            เลือกเวลาเป็นช่วงครึ่งชั่วโมง
+            เลือกเวลาเป็นช่วงครึ่งชั่วโมง • วันที่ {formatThaiShortDate(today)}{" "}
+            – {formatThaiShortDate(addDays(minDate, -1))} ไม่สามารถจองห้องได้
           </p>
         )}
       </form>

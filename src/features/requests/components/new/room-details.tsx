@@ -1,4 +1,5 @@
-import { Image as ImageIcon, Info, Plus, Users } from "lucide-react";
+import Image from "next/image";
+import { Info, Plus, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Room } from "../../lib/sample-rooms";
 import { Panel } from "./panel";
@@ -20,10 +21,15 @@ export function RoomDetails({
         </p>
       ) : (
         <>
-          {/* No room photos yet. */}
-          <div className="grid aspect-video place-items-center rounded-lg bg-muted text-muted-foreground">
-            <ImageIcon aria-hidden className="size-8" />
-          </div>
+          {/* The photo from the design file, until rooms have their own. */}
+          <Image
+            src="/sample-room.jpg"
+            alt=""
+            width={1376}
+            height={768}
+            sizes="(min-width: 1024px) 388px, 100vw"
+            className="aspect-video w-full rounded-lg object-cover"
+          />
           <div>
             <h3 className="font-semibold">{room.name}</h3>
             <p className="text-sm text-muted-foreground">

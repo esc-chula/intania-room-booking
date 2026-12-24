@@ -45,13 +45,13 @@ export function RoomList({
                 key={room.id}
                 className={cn(
                   "relative grid gap-3 rounded-xl border bg-card p-4 md:grid-cols-[1fr_1fr_auto] md:items-center",
-                  room.id === viewedId && "bg-muted",
-                  selected && "border-foreground",
+                  selected && "border-selected",
                 )}
               >
                 <button
                   type="button"
                   aria-label={`ดูรายละเอียด ${room.name}`}
+                  aria-current={room.id === viewedId || undefined}
                   onClick={() => onView(room)}
                   // The pseudo-element makes the whole card open the details.
                   className="min-h-11 rounded-md text-left outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
@@ -82,7 +82,7 @@ export function RoomList({
                   className={cn(
                     "relative z-10 lg:h-11 lg:w-28",
                     room.status !== "vacant" &&
-                      "border bg-muted text-muted-foreground",
+                      "border bg-muted text-muted-foreground disabled:opacity-100",
                     selected && "bg-card text-primary",
                   )}
                 >

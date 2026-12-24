@@ -195,3 +195,11 @@ export const isWeekend = (iso: string) =>
 /** Monday is 0, as in WEEKDAY_LABELS. */
 export const weekdayIndex = (iso: string) =>
   (new Date(toUtc(iso)).getUTCDay() + 6) % 7;
+
+/** 2026-10-23 -> "23 ต.ค." */
+export const formatThaiShortDate = (iso: string) =>
+  new Intl.DateTimeFormat("th-TH", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  }).format(new Date(toUtc(iso)));

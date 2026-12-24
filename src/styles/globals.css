@@ -29,6 +29,7 @@
   --destructive: #ef4444;
   --border: #e5e5e5;
   --input: #e5e5e5;
+  --selected: #171717; /* neutral 900: border of a chosen card */
   --ring: #9b474f;
 
   --sidebar: #68141c;
@@ -99,6 +100,7 @@
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-selected: var(--selected);
   --color-ring: var(--ring);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -137,6 +139,15 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+
+  /* Tailwind v4 leaves buttons with the arrow cursor. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled),
+  label[for],
+  summary {
+    cursor: pointer;
   }
 
   body {
