@@ -1,4 +1,4 @@
-import { LocationStatusBadge } from "@/components/location-status-badge";
+import { LocationStatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import type { LocationStatus } from "@/domain/booking";
 import { cn } from "@/lib/utils";
