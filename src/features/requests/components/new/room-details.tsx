@@ -6,15 +6,13 @@ import { Panel } from "./panel";
 
 export function RoomDetails({
   room,
-  selected,
   onSelect,
 }: {
   room?: Room;
-  selected: boolean;
   onSelect: (room: Room) => void;
 }) {
   return (
-    <Panel title="รายละเอียดห้อง" className="self-start">
+    <Panel title="รายละเอียดห้อง" className="space-y-5 self-start">
       {!room ? (
         <p className="text-sm text-muted-foreground">
           กดที่ชื่อห้องเพื่อดูรายละเอียด
@@ -27,24 +25,22 @@ export function RoomDetails({
             alt=""
             width={1376}
             height={768}
-            sizes="(min-width: 1024px) 388px, 100vw"
-            className="aspect-video w-full rounded-lg object-cover"
+            sizes="(min-width: 1024px) 352px, 100vw"
+            className="aspect-[352/190] w-full rounded-md object-cover"
           />
-          <div>
-            <h3 className="font-semibold">{room.name}</h3>
-            <p className="text-sm text-muted-foreground">
-              {room.building} ชั้น {room.floor}
-            </p>
-          </div>
-          <p className="flex items-center gap-2 text-sm">
-            <Users aria-hidden className="size-4 shrink-0 text-primary" />
+          <h3 className="font-semibold">{room.name}</h3>
+          <p className="text-sm text-caption">
+            {room.building} ชั้น {room.floor}
+          </p>
+          <p className="flex items-center gap-5 text-sm">
+            <Users aria-hidden className="size-5 shrink-0 text-primary" />
             รองรับ {room.capacity} คน
             {room.airConditioned ? " • ห้องปรับอากาศ" : ""}
           </p>
           <p className="text-sm">{room.equipment.join(" • ")}</p>
           {room.notice ? (
-            <div className="flex gap-3 rounded-lg bg-secondary p-3 text-sm">
-              <Info aria-hidden className="size-4 shrink-0 text-primary" />
+            <div className="flex gap-3 rounded-sm bg-secondary p-4 text-sm leading-[22px]">
+              <Info aria-hidden className="size-4.5 shrink-0 text-primary" />
               <div>
                 <p className="font-semibold">เงื่อนไขการเข้าห้อง</p>
                 <p className="break-words">{room.notice}</p>
@@ -52,11 +48,12 @@ export function RoomDetails({
             </div>
           ) : null}
           <Button
-            disabled={selected || room.status !== "vacant"}
+            disabled={room.status !== "vacant"}
             onClick={() => onSelect(room)}
+            className="gap-2.5 rounded-sm px-6 has-[>svg]:px-6 lg:h-11"
           >
             <Plus aria-hidden />
-            {selected ? "อยู่ในรายการจองแล้ว" : "เพิ่มห้องนี้ในรายการจอง"}
+            เพิ่มห้องนี้ในรายการจอง
           </Button>
         </>
       )}

@@ -150,7 +150,7 @@ export function RoomStep({
         }
       />
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_388px]">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-6">
         <RoomList
           rooms={rooms}
           selectedIds={selectedIds}
@@ -161,11 +161,7 @@ export function RoomStep({
             else select(room);
           }}
         />
-        <RoomDetails
-          room={viewed}
-          selected={!!viewed && selectedIds.includes(viewed.id)}
-          onSelect={select}
-        />
+        <RoomDetails room={viewed} onSelect={select} />
       </div>
 
       <BookingSlots

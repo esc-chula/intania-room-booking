@@ -38,7 +38,7 @@ export function LocationStatusBadge({ status }: { status: LocationStatus }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-medium whitespace-nowrap",
+        "inline-flex h-7 items-center gap-2 rounded-full px-3 text-xs font-medium whitespace-nowrap",
         className,
       )}
     >
