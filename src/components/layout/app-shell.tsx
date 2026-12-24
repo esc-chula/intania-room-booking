@@ -29,9 +29,9 @@ export function AppShell({ subtitle, navigation, children }: AppShellProps) {
           <hr className="hidden border-sidebar-foreground lg:block" />
           <SidebarNav items={navigation} />
         </aside>
-        <main className="min-w-0 flex-1 p-4 md:p-6 lg:px-16 2xl:py-8">
-          {/* The designs lay content out in a 1500px block at 1920px wide. */}
-          <div className="max-w-[1500px]">{children}</div>
+        {/* Desktop padding at the 1920px design width: 32 top, 48 sides, 40 bottom. */}
+        <main className="min-w-0 flex-1 p-4 md:p-6 lg:px-12 lg:pt-8 lg:pb-10">
+          {children}
         </main>
       </div>
     </DesktopCanvas>

@@ -21,7 +21,7 @@ The stack is Next.js and Tailwind CSS v4, so everything below is written as Tail
 ### 3. Fluid before fixed
 
 - Prefer `w-full`, `flex-1`, `min-w-0`, `fr` units and `grid-cols-[repeat(auto-fit,minmax(...,1fr))]` over fixed pixel widths. A flex or grid child that holds long text needs `min-w-0` or it overflows.
-- Give a max width to the content block (`max-w-*`), not a fixed width. `AppShell` already does this at 1500px.
+- Give a max width to the content block (`max-w-*`), not a fixed width. `AppShell` content fills the 1920px desktop canvas inside 48px side padding, so the canvas is its max width.
 - Use `gap-*` and `space-y-*` for spacing, and scale spacing with the breakpoint (`p-4 md:p-6 2xl:p-8`) rather than using one large value.
 - Use `min-h-dvh` and `max-h-[calc(100dvh-...)]`, not `vh`. Mobile browser toolbars make `vh` too tall.
 
