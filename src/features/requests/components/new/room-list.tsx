@@ -29,7 +29,7 @@ export function RoomList({
 
   return (
     <section className="min-w-0 space-y-5">
-      <h2 className="text-xl font-semibold text-heading">
+      <h2 className="text-xl font-semibold text-strong">
         ห้องที่เลือกจองได้ ({vacant} ห้อง)
       </h2>
       {rooms.length === 0 ? (
@@ -46,7 +46,7 @@ export function RoomList({
                 className={cn(
                   "relative grid gap-3 rounded-lg border bg-card p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center lg:grid-cols-[minmax(0,1fr)_300px_auto]",
                   // The border marks the room whose details are open, not a chosen one.
-                  room.id === viewedId && "border-selected",
+                  room.id === viewedId && "border-strong",
                 )}
               >
                 <button

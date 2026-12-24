@@ -17,6 +17,7 @@ import {
 import { SAMPLE_ROOMS } from "../../lib/sample-rooms";
 import { Panel } from "./panel";
 import { SelectField, TimeFields } from "./time-fields";
+import { ToggleChip } from "./toggle-chip";
 
 /** The chosen room and time, laid out for the booking pattern. */
 export function BookingSlots({
@@ -71,19 +72,14 @@ export function BookingSlots({
             {WEEKDAY_SHORT_LABELS.map((label, day) => {
               const active = draft.weekdays.includes(day);
               return (
-                <button
+                <ToggleChip
                   key={label}
-                  type="button"
                   aria-label={WEEKDAY_LABELS[day]}
-                  aria-pressed={active}
+                  pressed={active}
                   onClick={() => toggleDay(day)}
-                  className={cn(
-                    "h-11 min-w-11 rounded-sm border px-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 lg:h-9 lg:min-w-9",
-                    active && "border-primary bg-secondary text-primary",
-                  )}
                 >
                   {label}
-                </button>
+                </ToggleChip>
               );
             })}
           </div>

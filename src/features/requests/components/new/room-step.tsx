@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Info } from "lucide-react";
 import { earliestBookingDate, MIN_ADVANCE_DAYS } from "@/domain/booking-rules";
 import { formatThaiDate } from "@/lib/dates";
-import { cn } from "@/lib/utils";
 import {
   entriesOf,
   PATTERNS,
@@ -18,6 +17,7 @@ import { Panel } from "./panel";
 import { RoomDetails } from "./room-details";
 import { RoomList } from "./room-list";
 import { SearchPanel } from "./search-panel";
+import { ToggleChip } from "./toggle-chip";
 
 export function RoomStep({
   draft,
@@ -93,19 +93,14 @@ export function RoomStep({
       <Panel title="เลือกรูปแบบการจอง">
         <div className="flex flex-wrap gap-2">
           {PATTERNS.map((pattern) => (
-            <button
+            <ToggleChip
               key={pattern.id}
-              type="button"
-              aria-pressed={pattern.id === draft.pattern}
+              pressed={pattern.id === draft.pattern}
               onClick={() => changePattern(pattern.id)}
-              className={cn(
-                "h-11 rounded-sm border bg-background px-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 lg:h-9",
-                pattern.id === draft.pattern &&
-                  "border-primary bg-secondary text-primary",
-              )}
+              className="bg-background"
             >
               {pattern.label}
-            </button>
+            </ToggleChip>
           ))}
         </div>
         <p className="text-sm text-muted-foreground">

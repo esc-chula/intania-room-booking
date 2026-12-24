@@ -63,7 +63,7 @@ export function NewRequestForm() {
     >
       <header className="space-y-1.5">
         <p className="text-[13px] font-medium text-primary">การจองห้อง</p>
-        <h1 className="text-2xl font-semibold text-selected md:text-3xl">
+        <h1 className="text-2xl font-semibold text-strong md:text-3xl">
           สร้างคำขอใหม่
         </h1>
         <p className="text-sm font-normal text-muted-foreground">
