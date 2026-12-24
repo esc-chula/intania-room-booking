@@ -8,13 +8,20 @@ type AppShellProps = {
   subtitle?: string;
   navigation: NavItem[];
   children: ReactNode;
+  /** Extra classes on the content block, such as a max width. */
+  contentClassName?: string;
 };
 
 // Mobile-first: the sidebar becomes a scrolling top bar below lg (1024px). From
 // lg up, DesktopCanvas renders this whole view at the fixed 1920px design width
 // and scales it to fit (ADR 0003), so the sidebar is the design's 280px and the
-// content inset its 64px, not viewport percentages.
-export function AppShell({ subtitle, navigation, children }: AppShellProps) {
+// content inset its 48px, not viewport percentages.
+export function AppShell({
+  subtitle,
+  navigation,
+  children,
+  contentClassName,
+}: AppShellProps) {
   return (
     <DesktopCanvas>
       <div className="min-h-dvh lg:flex">
@@ -31,7 +38,7 @@ export function AppShell({ subtitle, navigation, children }: AppShellProps) {
         </aside>
         {/* Desktop padding at the 1920px design width: 32 top, 48 sides, 40 bottom. */}
         <main className="min-w-0 flex-1 p-4 md:p-6 lg:px-12 lg:pt-8 lg:pb-10">
-          {children}
+          <div className={contentClassName}>{children}</div>
         </main>
       </div>
     </DesktopCanvas>
