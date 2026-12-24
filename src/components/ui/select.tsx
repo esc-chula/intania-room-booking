@@ -43,23 +43,22 @@ function Select({
         <SelectPrimitive.Content
           position="popper"
           sideOffset={4}
-          className="z-50 max-h-[min(24rem,var(--radix-select-content-available-height))] min-w-[calc(var(--radix-select-trigger-width)/var(--canvas-scale,1))] canvas-zoom overflow-hidden rounded-sm border bg-popover text-popover-foreground shadow-lg"
+          className="z-50 max-h-[min(20rem,var(--radix-select-content-available-height))] min-w-[calc(var(--radix-select-trigger-width)/var(--canvas-scale,1))] canvas-zoom overflow-hidden rounded-sm border bg-popover text-popover-foreground shadow-lg"
         >
-          <SelectPrimitive.Viewport className="p-1">
+          <SelectPrimitive.Viewport className="space-y-0.5 p-1">
             {options.map((option) => (
               <SelectPrimitive.Item
                 key={option.value}
                 value={option.value}
-                className="relative flex min-h-11 w-full cursor-pointer items-center rounded-sm py-1.5 pr-2 pl-8 text-sm outline-none select-none data-[highlighted]:bg-muted data-[state=checked]:bg-muted lg:min-h-0"
+                // Rows close to the field's height, with the text in line with it.
+                className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-sm px-2 text-sm outline-none select-none data-[highlighted]:bg-muted data-[state=checked]:bg-secondary data-[state=checked]:font-medium data-[state=checked]:text-primary"
               >
-                <span className="absolute left-2 flex size-3.5 items-center justify-center">
-                  <SelectPrimitive.ItemIndicator>
-                    <Check className="size-4" />
-                  </SelectPrimitive.ItemIndicator>
-                </span>
                 <SelectPrimitive.ItemText>
                   {option.label}
                 </SelectPrimitive.ItemText>
+                <SelectPrimitive.ItemIndicator>
+                  <Check aria-hidden className="size-4 shrink-0" />
+                </SelectPrimitive.ItemIndicator>
               </SelectPrimitive.Item>
             ))}
           </SelectPrimitive.Viewport>
