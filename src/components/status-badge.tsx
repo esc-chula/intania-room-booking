@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge";
 import { BOOKING_STATUS_LABELS, type BookingStatus } from "@/domain/booking";
 import { cn } from "@/lib/utils";
 
@@ -24,14 +25,8 @@ export function StatusBadge({
   className?: string;
 }) {
   return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-full px-3 py-0.5 text-xs font-medium whitespace-nowrap",
-        STATUS_STYLES[status],
-        className,
-      )}
-    >
+    <Badge className={cn("py-0.5", STATUS_STYLES[status], className)}>
       {STATUS_LABELS[status]}
-    </span>
+    </Badge>
   );
 }

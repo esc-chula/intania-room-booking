@@ -6,6 +6,7 @@ import {
   TriangleAlert,
   type LucideIcon,
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { LOCATION_STATUS_LABELS, type LocationStatus } from "@/domain/booking";
 import { cn } from "@/lib/utils";
 
@@ -36,14 +37,9 @@ const STYLES: Record<LocationStatus, { icon: LucideIcon; className: string }> =
 export function LocationStatusBadge({ status }: { status: LocationStatus }) {
   const { icon: Icon, className } = STYLES[status];
   return (
-    <span
-      className={cn(
-        "inline-flex h-7 items-center gap-2 rounded-full px-3 text-xs font-medium whitespace-nowrap",
-        className,
-      )}
-    >
+    <Badge className={cn("h-7 gap-2", className)}>
       <Icon aria-hidden className="size-3.5" />
       {LOCATION_STATUS_LABELS[status]}
-    </span>
+    </Badge>
   );
 }
