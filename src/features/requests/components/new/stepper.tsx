@@ -13,7 +13,7 @@ export function Stepper({
   onSelect: (step: number) => void;
 }) {
   return (
-    <ol className="grid grid-cols-3 gap-2 rounded-xl border bg-card p-2 md:p-4">
+    <ol className="grid grid-cols-3 gap-2 rounded-lg border bg-card p-2 md:p-4">
       {STEPS.map((label, index) => {
         const active = index === current;
         return (
@@ -24,13 +24,13 @@ export function Stepper({
               disabled={index > reachable}
               onClick={() => onSelect(index)}
               className={cn(
-                "flex min-h-11 w-full flex-col items-center gap-1 rounded-md p-1 text-center text-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 md:flex-row md:gap-3 md:text-left md:text-base",
+                "flex min-h-11 w-full flex-col items-center gap-1 rounded-sm p-1 text-center text-xs outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 md:flex-row md:gap-3 md:text-left md:text-base",
                 active ? "font-semibold text-primary" : "text-muted-foreground",
               )}
             >
               <span
                 className={cn(
-                  "grid size-8 shrink-0 place-items-center rounded-full text-sm",
+                  "grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold",
                   active ? "bg-primary text-primary-foreground" : "bg-muted",
                 )}
               >

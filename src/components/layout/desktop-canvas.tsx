@@ -35,11 +35,14 @@ export function DesktopCanvas({ children }: { children: ReactNode }) {
         setDesktop(false);
         setHeight(undefined);
         setOffset(0);
+        document.documentElement.style.removeProperty("--canvas-scale");
         return;
       }
       const next = Math.min(1, viewport / DESIGN_WIDTH);
       setDesktop(true);
       setScale(next);
+      // For popups, which render outside the canvas (.canvas-zoom).
+      document.documentElement.style.setProperty("--canvas-scale", `${next}`);
       // The transformed box keeps its unscaled layout height, so reserve the
       // scaled height on the wrapper or the page grows a tall empty gap.
       setHeight(el.scrollHeight * next);
@@ -54,6 +57,7 @@ export function DesktopCanvas({ children }: { children: ReactNode }) {
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", measure);
+      document.documentElement.style.removeProperty("--canvas-scale");
     };
   }, []);
 

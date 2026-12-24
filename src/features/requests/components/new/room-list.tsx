@@ -33,7 +33,7 @@ export function RoomList({
         ห้องที่เลือกจองได้ ({vacant} ห้อง)
       </h2>
       {rooms.length === 0 ? (
-        <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">
+        <p className="rounded-lg border bg-card p-6 text-sm text-muted-foreground">
           ไม่พบห้องที่ตรงกับตัวกรอง
         </p>
       ) : (
@@ -44,8 +44,9 @@ export function RoomList({
               <li
                 key={room.id}
                 className={cn(
-                  "relative grid gap-3 rounded-xl border bg-card p-4 md:grid-cols-[1fr_1fr_auto] md:items-center",
-                  selected && "border-selected",
+                  "relative grid gap-3 rounded-lg border bg-card p-4 md:grid-cols-[1fr_1fr_auto] md:items-center",
+                  // The border marks the room whose details are open, not a chosen one.
+                  room.id === viewedId && "border-selected",
                 )}
               >
                 <button
@@ -54,7 +55,7 @@ export function RoomList({
                   aria-current={room.id === viewedId || undefined}
                   onClick={() => onView(room)}
                   // The pseudo-element makes the whole card open the details.
-                  className="min-h-11 rounded-md text-left outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
+                  className="min-h-11 rounded-md text-left outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
                 >
                   <span className="block text-base font-semibold">
                     {room.name}

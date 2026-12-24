@@ -4,7 +4,7 @@ import { Info, Plus, Trash2 } from "lucide-react";
 import { DatePickerField } from "@/components/date-picker-field";
 import { Button } from "@/components/ui/button";
 import { earliestBookingDate } from "@/domain/booking-rules";
-import { isWeekend, WEEKDAY_LABELS } from "@/lib/dates";
+import { isWeekend, WEEKDAY_LABELS, WEEKDAY_SHORT_LABELS } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import {
   datesToCheck,
@@ -17,8 +17,6 @@ import {
 import { SAMPLE_ROOMS } from "../../lib/sample-rooms";
 import { Panel } from "./panel";
 import { SelectField, TimeFields } from "./time-fields";
-
-const SHORT_WEEKDAYS = ["จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.", "อา."];
 
 /** The chosen room and time, laid out for the booking pattern. */
 export function BookingSlots({
@@ -69,7 +67,7 @@ export function BookingSlots({
         <div className="space-y-2" role="group" aria-label="วันที่ใช้งาน">
           <p className="text-base font-semibold">วันที่ใช้งาน</p>
           <div className="flex flex-wrap gap-2">
-            {SHORT_WEEKDAYS.map((label, day) => {
+            {WEEKDAY_SHORT_LABELS.map((label, day) => {
               const active = draft.weekdays.includes(day);
               return (
                 <button
@@ -79,7 +77,7 @@ export function BookingSlots({
                   aria-pressed={active}
                   onClick={() => toggleDay(day)}
                   className={cn(
-                    "h-11 min-w-11 rounded-md border px-3 text-sm font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 lg:h-9 lg:min-w-9",
+                    "h-11 min-w-11 rounded-sm border px-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 lg:h-9 lg:min-w-9",
                     active && "border-primary bg-secondary text-primary",
                   )}
                 >
@@ -120,16 +118,12 @@ export function BookingSlots({
                 labelClassName={labelClassName}
                 aria-invalid={invalid}
                 value={entry.roomId}
-                onChange={(event) =>
-                  update(index, { roomId: event.target.value })
-                }
-              >
-                {SAMPLE_ROOMS.map((room) => (
-                  <option key={room.id} value={room.id}>
-                    {room.name}
-                  </option>
-                ))}
-              </SelectField>
+                onValueChange={(roomId) => update(index, { roomId })}
+                options={SAMPLE_ROOMS.map((room) => ({
+                  value: room.id,
+                  label: room.name,
+                }))}
+              />
               <DatePickerField
                 label={
                   pattern === "single" ? "วันที่ใช้งาน" : "วันที่เริ่มใช้งาน"

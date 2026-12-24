@@ -55,10 +55,12 @@ export function NewRequestForm() {
 
   return (
     <div className="space-y-4 lg:space-y-6">
-      <header className="space-y-1">
-        <p className="text-sm font-medium text-primary">การจองห้อง</p>
-        <h1 className="text-2xl font-bold md:text-3xl">สร้างคำขอใหม่</h1>
-        <p className="text-sm text-muted-foreground">
+      <header className="space-y-1.5">
+        <p className="text-[13px] font-medium text-primary">การจองห้อง</p>
+        <h1 className="text-2xl font-semibold text-selected md:text-3xl">
+          สร้างคำขอใหม่
+        </h1>
+        <p className="text-sm font-normal text-muted-foreground">
           เลือกห้องและช่วงเวลาที่ต้องการใช้งาน จากนั้นกรอกข้อมูลผู้จอง
         </p>
       </header>
@@ -68,7 +70,7 @@ export function NewRequestForm() {
       {step === 0 ? (
         <RoomStep draft={draft} today={today} onChange={setDraft} />
       ) : (
-        <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">
+        <p className="rounded-lg border bg-card p-6 text-sm text-muted-foreground">
           ขั้นตอน “{STEPS[step]}” ยังไม่ได้สร้าง
         </p>
       )}

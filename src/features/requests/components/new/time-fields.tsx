@@ -1,6 +1,7 @@
-import type { ComponentProps } from "react";
+import { useId, type ComponentProps } from "react";
 import { Select } from "@/components/ui/select";
 import { timeSlots, type TimeSlot } from "@/domain/booking-rules";
+import { cn } from "@/lib/utils";
 
 export function SelectField({
   label,
@@ -10,11 +11,17 @@ export function SelectField({
   label: string;
   labelClassName?: string;
 }) {
+  const id = useId();
   return (
-    <label className="flex flex-col gap-2 text-sm leading-6 font-medium">
-      <span className={labelClassName}>{label}</span>
-      <Select {...props} className="font-normal" />
-    </label>
+    <div className="flex flex-col gap-2">
+      <label
+        htmlFor={id}
+        className={cn("text-sm leading-6 font-medium", labelClassName)}
+      >
+        {label}
+      </label>
+      <Select id={id} {...props} />
+    </div>
   );
 }
 
@@ -36,7 +43,7 @@ export function TimeFields({
   const options = (current: string) =>
     [...new Set([...slots, current])]
       .sort()
-      .map((time) => <option key={time}>{time}</option>);
+      .map((time) => ({ value: time, label: time }));
 
   return (
     <>
@@ -45,19 +52,17 @@ export function TimeFields({
         value={value.start}
         aria-invalid={invalid}
         labelClassName={labelClassName}
-        onChange={(event) => onChange({ start: event.target.value })}
-      >
-        {options(value.start)}
-      </SelectField>
+        onValueChange={(start) => onChange({ start })}
+        options={options(value.start)}
+      />
       <SelectField
         label="เวลาสิ้นสุด"
         value={value.end}
         aria-invalid={invalid}
         labelClassName={labelClassName}
-        onChange={(event) => onChange({ end: event.target.value })}
-      >
-        {options(value.end)}
-      </SelectField>
+        onValueChange={(end) => onChange({ end })}
+        options={options(value.end)}
+      />
     </>
   );
 }

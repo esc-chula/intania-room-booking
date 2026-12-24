@@ -4,6 +4,7 @@ import { ChevronDown, Search } from "lucide-react";
 import { CheckboxList } from "@/components/checkbox-list";
 import { DatePickerField } from "@/components/date-picker-field";
 import { Button } from "@/components/ui/button";
+import { chevronClass, fieldClass } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
   Popover,
@@ -12,6 +13,7 @@ import {
 } from "@/components/ui/popover";
 import { slotError } from "@/domain/booking-rules";
 import { addDays, formatThaiShortDate } from "@/lib/dates";
+import { cn } from "@/lib/utils";
 import type { Filters } from "../../lib/draft";
 import { BUILDINGS, EQUIPMENT } from "../../lib/sample-rooms";
 import { Panel } from "./panel";
@@ -61,32 +63,35 @@ export function SearchPanel({
               min={1}
               value={value.minCapacity}
               onChange={(event) => set({ minCapacity: event.target.value })}
-              className="font-normal lg:h-11"
+              // 16px on phones, or iOS zooms the page on focus.
+              className={cn(
+                fieldClass,
+                "text-base font-normal lg:h-11.5 lg:text-sm",
+              )}
             />
           </label>
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] lg:items-end">
           <SelectField
             label="ตึก/สถานที่"
-            value={value.building}
-            onChange={(event) => set({ building: event.target.value })}
-          >
-            <option value="">ทุกอาคาร</option>
-            {BUILDINGS.map((building) => (
-              <option key={building}>{building}</option>
-            ))}
-          </SelectField>
+            // Radix keeps "" for "nothing chosen", so "all" stands in for it.
+            value={value.building || "all"}
+            onValueChange={(building) =>
+              set({ building: building === "all" ? "" : building })
+            }
+            options={[
+              { value: "all", label: "ทุกอาคาร" },
+              ...BUILDINGS.map((item) => ({ value: item, label: item })),
+            ]}
+          />
           <div className="space-y-2">
             <p className="text-sm leading-6 font-medium">อุปกรณ์</p>
             <Popover>
-              <PopoverTrigger
-                aria-label="อุปกรณ์"
-                className="flex h-11 w-full items-center justify-between gap-2 rounded-[11px] border border-input bg-card px-3 text-left text-base outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 lg:text-sm"
-              >
+              <PopoverTrigger aria-label="อุปกรณ์" className={fieldClass}>
                 <span className="truncate">
                   {value.equipment.join(", ") || "ไม่ระบุ"}
                 </span>
-                <ChevronDown aria-hidden className="size-4 shrink-0" />
+                <ChevronDown aria-hidden className={chevronClass} />
               </PopoverTrigger>
               <PopoverContent className="w-64">
                 <CheckboxList
@@ -103,7 +108,7 @@ export function SearchPanel({
           <Button
             type="submit"
             disabled={!!error}
-            className="md:col-span-2 lg:col-span-1 lg:h-11"
+            className="md:col-span-2 lg:col-span-1 lg:h-11.5"
           >
             <Search aria-hidden />
             ค้นหาห้องว่าง

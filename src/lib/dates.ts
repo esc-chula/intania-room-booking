@@ -203,3 +203,19 @@ export const formatThaiShortDate = (iso: string) =>
     month: "short",
     timeZone: "UTC",
   }).format(new Date(toUtc(iso)));
+
+export const WEEKDAY_SHORT_LABELS = [
+  "จ.",
+  "อ.",
+  "พ.",
+  "พฤ.",
+  "ศ.",
+  "ส.",
+  "อา.",
+] as const;
+
+/** 2026-10-26 -> "ตุลาคม 2569" */
+export function formatThaiMonth(iso: string) {
+  const { year, month } = parse(iso);
+  return `${THAI_MONTHS[month - 1]!} ${year + 543}`;
+}

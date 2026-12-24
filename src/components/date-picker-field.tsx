@@ -1,8 +1,22 @@
 "use client";
 
-import { useId, useRef } from "react";
-import { Calendar } from "lucide-react";
-import { formatThaiDate } from "@/lib/dates";
+import { useId, useState, type KeyboardEvent } from "react";
+import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
+import { fieldClass } from "@/components/ui/field";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  addMonths,
+  dayOfMonth,
+  formatThaiDate,
+  formatThaiMonth,
+  monthGrid,
+  todayInBangkok,
+  WEEKDAY_SHORT_LABELS,
+} from "@/lib/dates";
 import { cn } from "@/lib/utils";
 
 type DatePickerFieldProps = {
@@ -15,7 +29,26 @@ type DatePickerFieldProps = {
   labelClassName?: string;
 };
 
-// A date shown in Thai ("26 ตุลาคม 2569") that opens the browser's date picker.
+const ARROW_STEPS: Record<string, number> = {
+  ArrowLeft: -1,
+  ArrowRight: 1,
+  ArrowUp: -7,
+  ArrowDown: 7,
+};
+
+function moveFocus(event: KeyboardEvent<HTMLDivElement>) {
+  const step = ARROW_STEPS[event.key];
+  if (!step) return;
+  const days = [...event.currentTarget.querySelectorAll("button")];
+  const next = days[days.indexOf(event.target as HTMLButtonElement) + step];
+  event.preventDefault();
+  if (next && !next.disabled) next.focus();
+}
+
+const navClass =
+  "grid size-9 place-items-center rounded-sm border outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-40";
+
+// A date shown in Thai ("26 ตุลาคม 2569") with a calendar in the ESC style.
 export function DatePickerField({
   label,
   value,
@@ -25,40 +58,97 @@ export function DatePickerField({
   labelClassName,
 }: DatePickerFieldProps) {
   const id = useId();
-  const picker = useRef<HTMLInputElement>(null);
+  const [open, setOpen] = useState(false);
+  /** A day in the month on show. */
+  const [month, setMonth] = useState("");
+  const today = todayInBangkok();
+  const shown = month || value || (min ?? today);
+  const inMonth = (date: string) => date.slice(0, 7) === shown.slice(0, 7);
 
   return (
-    <div className="space-y-2">
+    <div className="flex flex-col gap-2">
       <label
         htmlFor={id}
-        className={cn("block text-sm leading-6 font-medium", labelClassName)}
+        className={cn("text-sm leading-6 font-medium", labelClassName)}
       >
         {label}
       </label>
-      <div className="relative">
-        <button
+      <Popover
+        open={open}
+        onOpenChange={(next) => {
+          // Open on the chosen date, not on where the last visit ended.
+          if (next) setMonth("");
+          setOpen(next);
+        }}
+      >
+        <PopoverTrigger
           id={id}
           type="button"
-          onClick={() => picker.current?.showPicker()}
-          className={cn(
-            "flex h-11 w-full items-center justify-between gap-2 rounded-[11px] border border-input bg-card px-3 text-left text-base outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 lg:text-sm",
-            invalid && "border-primary",
-          )}
+          className={cn(fieldClass, invalid && "border-primary")}
         >
           {value ? formatThaiDate(value) : "เลือกวันที่"}
           <Calendar aria-hidden className="size-4 shrink-0 text-primary" />
-        </button>
-        <input
-          ref={picker}
-          type="date"
-          tabIndex={-1}
-          aria-hidden
-          value={value}
-          min={min}
-          onChange={(event) => onChange(event.target.value)}
-          className="pointer-events-none absolute bottom-0 left-0 size-px opacity-0"
-        />
-      </div>
+        </PopoverTrigger>
+        <PopoverContent aria-label={label} className="w-72 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              aria-label="เดือนก่อนหน้า"
+              disabled={!!min && shown.slice(0, 7) <= min.slice(0, 7)}
+              onClick={() => setMonth(addMonths(shown, -1))}
+              className={navClass}
+            >
+              <ChevronLeft aria-hidden className="size-4" />
+            </button>
+            <p aria-live="polite" className="text-sm font-semibold">
+              {formatThaiMonth(shown)}
+            </p>
+            <button
+              type="button"
+              aria-label="เดือนถัดไป"
+              onClick={() => setMonth(addMonths(shown, 1))}
+              className={navClass}
+            >
+              <ChevronRight aria-hidden className="size-4" />
+            </button>
+          </div>
+          <div
+            aria-hidden
+            className="grid grid-cols-7 text-center text-xs text-muted-foreground"
+          >
+            {WEEKDAY_SHORT_LABELS.map((day) => (
+              <span key={day} className="py-1">
+                {day}
+              </span>
+            ))}
+          </div>
+          <div className="grid grid-cols-7 gap-y-1" onKeyDown={moveFocus}>
+            {monthGrid(shown).map((date) => (
+              <button
+                key={date}
+                type="button"
+                aria-label={formatThaiDate(date)}
+                aria-pressed={date === value}
+                aria-current={date === today ? "date" : undefined}
+                disabled={!!min && date < min}
+                onClick={() => {
+                  onChange(date);
+                  setOpen(false);
+                }}
+                className={cn(
+                  "mx-auto grid size-9 place-items-center rounded-sm text-sm outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary disabled:pointer-events-none disabled:opacity-30",
+                  !inMonth(date) && "text-muted-foreground",
+                  date === today && "border",
+                  date === value &&
+                    "bg-primary text-primary-foreground hover:bg-primary",
+                )}
+              >
+                {dayOfMonth(date)}
+              </button>
+            ))}
+          </div>
+        </PopoverContent>
+      </Popover>
     </div>
   );
 }

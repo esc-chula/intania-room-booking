@@ -13,7 +13,7 @@ const STYLES: Record<LocationStatus, { icon: LucideIcon; className: string }> =
   {
     vacant: {
       icon: Check,
-      className: "bg-event-approved text-event-approved-foreground",
+      className: "bg-location-vacant text-location-vacant-foreground",
     },
     booked: {
       icon: Clock,
@@ -23,7 +23,10 @@ const STYLES: Record<LocationStatus, { icon: LucideIcon; className: string }> =
       icon: Lock,
       className: "bg-location-restricted text-location-restricted-foreground",
     },
-    unavailable: { icon: Ban, className: "bg-muted text-muted-foreground" },
+    unavailable: {
+      icon: Ban,
+      className: "bg-location-unavailable text-location-unavailable-foreground",
+    },
     conflicted: {
       icon: TriangleAlert,
       className: "bg-status-conflicted text-status-conflicted-foreground",

@@ -16,7 +16,7 @@ export function Panel({
   return (
     <section
       className={cn(
-        "space-y-4 rounded-xl border bg-card p-4 md:p-6",
+        "space-y-4 rounded-lg border bg-card p-4 md:p-6",
         className,
       )}
     >

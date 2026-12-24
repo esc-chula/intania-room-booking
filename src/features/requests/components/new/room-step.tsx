@@ -99,7 +99,7 @@ export function RoomStep({
               aria-pressed={pattern.id === draft.pattern}
               onClick={() => changePattern(pattern.id)}
               className={cn(
-                "h-11 rounded-md border bg-background px-3 text-sm font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 lg:h-9",
+                "h-11 rounded-sm border bg-background px-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 lg:h-9",
                 pattern.id === draft.pattern &&
                   "border-primary bg-secondary text-primary",
               )}
@@ -113,7 +113,7 @@ export function RoomStep({
         </p>
       </Panel>
 
-      <div className="flex gap-3 rounded-xl bg-secondary p-4 text-sm">
+      <div className="flex gap-3 rounded-lg bg-secondary p-4 text-sm">
         <Info aria-hidden className="size-5 shrink-0 text-primary" />
         <div>
           <p className="font-semibold">
