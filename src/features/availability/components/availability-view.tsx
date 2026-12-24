@@ -20,7 +20,7 @@ import {
   startOfWeek,
   weekDays,
   weekdayLabel,
-} from "../lib/dates";
+} from "@/lib/dates";
 import { useBuildings, useCalendar, useSchedule } from "../hooks";
 import { SheetApiError } from "../lib/sheet-api";
 import { FILTER_STATUSES, FilterPanel, FilterSheet } from "./filter-panel";

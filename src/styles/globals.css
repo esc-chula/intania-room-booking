@@ -52,6 +52,12 @@
   --status-conflicted: #450a0a;
   --status-conflicted-foreground: #ffffff;
 
+  /* Room states in the request form, see src/domain/booking.ts */
+  --location-booked: #edf4fc;
+  --location-booked-foreground: #244f82;
+  --location-restricted: #f3ebf8;
+  --location-restricted-foreground: #643a80;
+
   /* Calendar surfaces, from designs/ Mouthly.svg (CheckRoomAvalible) */
   --line: #e1e3e8; /* calendar card border and day lines */
   --surface: #f5f6f8; /* tab bar, weekday row, weekends */
@@ -110,6 +116,11 @@
   --color-event-pending: var(--event-pending);
   --color-event-pending-foreground: var(--event-pending-foreground);
   --color-today-column: var(--today-column);
+
+  --color-location-booked: var(--location-booked);
+  --color-location-booked-foreground: var(--location-booked-foreground);
+  --color-location-restricted: var(--location-restricted);
+  --color-location-restricted-foreground: var(--location-restricted-foreground);
 
   --color-status-pending: var(--status-pending);
   --color-status-pending-foreground: var(--status-pending-foreground);

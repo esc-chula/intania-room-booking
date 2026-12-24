@@ -22,4 +22,12 @@ export const LOCATION_STATUSES = [
 ] as const;
 export type LocationStatus = (typeof LOCATION_STATUSES)[number];
 
+export const LOCATION_STATUS_LABELS: Record<LocationStatus, string> = {
+  vacant: "ว่าง",
+  booked: "มีการจองแล้ว",
+  restricted: "จำกัดสิทธิ์การใช้งาน",
+  unavailable: "ไม่พร้อมใช้งาน",
+  conflicted: "จองซ้อน",
+};
+
 export type UserRole = "os" | "user-a" | "user-b";

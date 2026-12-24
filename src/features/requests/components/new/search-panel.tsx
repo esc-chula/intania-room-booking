@@ -1,0 +1,123 @@
+"use client";
+
+import { ChevronDown, Search } from "lucide-react";
+import { CheckboxList } from "@/components/checkbox-list";
+import { DatePickerField } from "@/components/date-picker-field";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { slotError } from "@/domain/booking-rules";
+import type { Filters } from "../../lib/draft";
+import { BUILDINGS, EQUIPMENT } from "../../lib/sample-rooms";
+import { Panel } from "./panel";
+import { SelectField, TimeFields } from "./time-fields";
+
+export function SearchPanel({
+  value,
+  today,
+  minDate,
+  onChange,
+  onSearch,
+}: {
+  value: Filters;
+  today: string;
+  minDate: string;
+  onChange: (value: Filters) => void;
+  onSearch: () => void;
+}) {
+  const set = (changes: Partial<Filters>) => onChange({ ...value, ...changes });
+  const error = slotError(value, today);
+
+  return (
+    <Panel
+      title="ค้นหาห้องว่าง"
+      description="ปรับตัวกรองเพื่อค้นหาห้องที่เหมาะกับกิจกรรมของคุณ"
+    >
+      <form
+        className="space-y-4"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!error) onSearch();
+        }}
+      >
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <DatePickerField
+            label="วันที่ใช้งาน"
+            value={value.date}
+            min={minDate}
+            onChange={(date) => set({ date })}
+          />
+          <TimeFields value={value} onChange={set} />
+          <label className="flex flex-col gap-2 text-sm leading-6 font-medium">
+            ความจุขั้นต่ำ
+            <Input
+              type="number"
+              inputMode="numeric"
+              min={1}
+              value={value.minCapacity}
+              onChange={(event) => set({ minCapacity: event.target.value })}
+              className="font-normal lg:h-11"
+            />
+          </label>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] lg:items-end">
+          <SelectField
+            label="ตึก/สถานที่"
+            value={value.building}
+            onChange={(event) => set({ building: event.target.value })}
+          >
+            <option value="">ทุกอาคาร</option>
+            {BUILDINGS.map((building) => (
+              <option key={building}>{building}</option>
+            ))}
+          </SelectField>
+          <div className="space-y-2">
+            <p className="text-sm leading-6 font-medium">อุปกรณ์</p>
+            <Popover>
+              <PopoverTrigger
+                aria-label="อุปกรณ์"
+                className="flex h-11 w-full items-center justify-between gap-2 rounded-[11px] border border-input bg-card px-3 text-left text-base outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 lg:text-sm"
+              >
+                <span className="truncate">
+                  {value.equipment.join(", ") || "ไม่ระบุ"}
+                </span>
+                <ChevronDown aria-hidden className="size-4 shrink-0" />
+              </PopoverTrigger>
+              <PopoverContent className="w-64">
+                <CheckboxList
+                  options={EQUIPMENT.map((item) => ({
+                    value: item,
+                    label: item,
+                  }))}
+                  value={value.equipment}
+                  onChange={(equipment) => set({ equipment })}
+                />
+              </PopoverContent>
+            </Popover>
+          </div>
+          <Button
+            type="submit"
+            disabled={!!error}
+            className="md:col-span-2 lg:col-span-1 lg:h-11"
+          >
+            <Search aria-hidden />
+            ค้นหาห้องว่าง
+          </Button>
+        </div>
+        {error ? (
+          <p role="alert" className="text-sm text-status-rejected-foreground">
+            {error}
+          </p>
+        ) : (
+          <p className="text-sm text-muted-foreground">
+            เลือกเวลาเป็นช่วงครึ่งชั่วโมง
+          </p>
+        )}
+      </form>
+    </Panel>
+  );
+}

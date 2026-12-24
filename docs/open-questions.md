@@ -31,6 +31,12 @@ Decisions the team needs before, or while, building. Add new ones here. When one
 | 25 | The API reads OS's internal statuses from the sheet (ส่งเอกสารแล้ว, ลง TIMELINE แล้ว, แก้ไขเอกสาร) and the availability page has only รอดำเนินการ, อนุมัติแล้ว, ยกเลิก and จองซ้อน. Do all three internal statuses count as pending? | TBD | All three show as รอดำเนินการ (see `toBookingStatus` in `src/domain/availability.ts`) |
 | 26 | The user availability page (`/availability`) has no design. Should users see project names and OS's overlap status (จองซ้อน), and the cancelled bookings? | Users see project titles (product owner, 2026-11-09). Overlap status and the rest still open | Users see titles, time slot and status, no จองซ้อน |
 
+## New request form
+
+| #   | Question                                                                                                                                                                              | Owner | Assumption until answered                         |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | ------------------------------------------------- |
+| 36  | The request designs show an end time of 20:30, but Epic 1 story 3 closes rooms at 20:00 and story 10 asks for a remark past 20:00. Can people book past 20:00 without an OS override? | TBD   | No, the choices stop at 20:00 (16:00 at weekends) |
+
 ## Deployment
 
 | #   | Question                                                                                                                                                                                                                                             | Owner | Assumption until answered                                                                                                                                            |
@@ -65,4 +71,6 @@ Raised by [ADR 0003](adr/0003-desktop-layout.md): desktop renders the 1920 desig
 
 ## Answered
 
-None yet.
+| #   | Question                                                                | Answer                                            |
+| --- | ----------------------------------------------------------------------- | ------------------------------------------------- |
+| 34  | May ENG 100 floor 3 be booked 7 days ahead, as the request design says? | No. 14 days for every room (confirmed 2026-12-24) |

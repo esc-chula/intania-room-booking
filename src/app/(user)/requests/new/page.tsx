@@ -1,11 +1,5 @@
-import { ScreenPlaceholder } from "@/components/layout/screen-placeholder";
+import { NewRequestForm } from "@/features/requests/components/new/new-request-form";
 
 export default function NewRequestPage() {
-  return (
-    <ScreenPlaceholder
-      title="สร้างคำขอใหม่"
-      epics="Epic 1 stories 1-10, Epic 5 story 1"
-      design={["User A - Create New Request.svg"]}
-    />
-  );
+  return <NewRequestForm />;
 }

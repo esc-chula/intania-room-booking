@@ -10,7 +10,7 @@ import {
   inRange,
   monthGrid,
   monthOf,
-} from "../lib/dates";
+} from "@/lib/dates";
 
 type MonthCalendarProps = {
   /** Any date in the month to show. */
