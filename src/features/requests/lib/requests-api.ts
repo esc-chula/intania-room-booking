@@ -1,3 +1,4 @@
+import { toBookingRequest } from "./map-request";
 import { queryRequests, type RequestPage, type RequestQuery } from "./requests";
 import { SAMPLE_REQUESTS } from "./sample-requests";
 
@@ -6,5 +7,5 @@ import { SAMPLE_REQUESTS } from "./sample-requests";
  * question 1). When the API has an endpoint, only this function changes.
  */
 export async function fetchRequests(query: RequestQuery): Promise<RequestPage> {
-  return queryRequests(SAMPLE_REQUESTS, query);
+  return queryRequests(SAMPLE_REQUESTS.map(toBookingRequest), query);
 }

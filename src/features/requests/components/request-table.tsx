@@ -10,6 +10,10 @@ import type { BookingRequest, RequestSlot } from "../lib/requests";
 const requestHref = (request: BookingRequest) =>
   `/requests/${encodeURIComponent(request.id)}`;
 
+// The ID and the place: the design's list shows no activity name.
+const requestLabel = (request: BookingRequest) =>
+  `ดูคำขอ ${request.id} ${request.slots[0]?.location ?? "-"}`;
+
 // The lg widths are the Figma frame's columns, with the gaps shared between
 // neighbours. A tablet gives the status more room, so its badge fits.
 const COLUMNS = [
@@ -75,7 +79,7 @@ export function RequestTable({ requests }: { requests: BookingRequest[] }) {
                   <td rowSpan={request.slots.length} className="px-2">
                     <Link
                       href={requestHref(request)}
-                      aria-label={`ดูคำขอ ${request.id} ${request.title}`}
+                      aria-label={requestLabel(request)}
                       className="inline-flex min-h-11 min-w-11 items-center justify-center text-primary underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
                       {request.id}
@@ -106,7 +110,8 @@ export function RequestTable({ requests }: { requests: BookingRequest[] }) {
   );
 }
 
-// The same requests on a phone: one tappable card each, values with labels.
+// The same requests on a phone: one tappable card each, headed by its first
+// place, with the other values labelled.
 export function RequestCards({ requests }: { requests: BookingRequest[] }) {
   return (
     <ul className="space-y-3">
@@ -127,9 +132,10 @@ export function RequestCards({ requests }: { requests: BookingRequest[] }) {
                 {/* The link covers the whole card. */}
                 <Link
                   href={requestHref(request)}
+                  aria-label={requestLabel(request)}
                   className="outline-none after:absolute after:inset-0"
                 >
-                  {request.title}
+                  {request.slots[0]?.location ?? "-"}
                 </Link>
               </h3>
             </div>
@@ -145,9 +151,11 @@ export function RequestCards({ requests }: { requests: BookingRequest[] }) {
             {request.slots.map((slot, index) => (
               <Fragment key={index}>
                 {index > 0 ? (
-                  <div aria-hidden className="col-span-2 my-2 border-t" />
+                  <>
+                    <div aria-hidden className="col-span-2 my-2 border-t" />
+                    <CardField label="สถานที่">{slot.location}</CardField>
+                  </>
                 ) : null}
-                <CardField label="สถานที่">{slot.location}</CardField>
                 <CardField label="วันที่ใช้งาน">
                   <SlotDates slot={slot} />
                 </CardField>

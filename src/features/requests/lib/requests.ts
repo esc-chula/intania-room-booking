@@ -11,10 +11,10 @@ export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 /** One place with its dates and times. A request can hold several. */
 export type RequestSlot = {
   location: string;
-  /** YYYY-MM-DD, both ends inclusive. */
+  /** D/M/YYYY as sent, both ends inclusive. Can be empty or not a real date. */
   startDate: string;
   endDate: string;
-  /** HH:MM */
+  /** As sent, e.g. 9:00 */
   startTime: string;
   endTime: string;
   /** Only for bookings that repeat on some days of the week. */
@@ -26,7 +26,7 @@ export type BookingRequest = {
   title: string;
   type: BookingType;
   status: BookingStatus;
-  /** Bangkok time, e.g. 2026-10-01T09:00:00+07:00 */
+  /** YYYY-MM-DD */
   submittedAt: string;
   slots: RequestSlot[];
 };
@@ -69,21 +69,33 @@ export const DEFAULT_REQUEST_QUERY: RequestQuery = {
   page: 1,
 };
 
-/** Months (YYYY-MM) from the first to the last day of a slot. */
+/** Months since year 0 for a D/M/YYYY date, or null when it is not a real date. */
+function monthIndex(date: string) {
+  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(date.trim());
+  if (!match) return null;
+  const [day, month, year] = match.slice(1).map(Number) as [
+    number,
+    number,
+    number,
+  ];
+  // Date rolls 31/2 over into March, so a changed month means a bad date.
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  return parsed.getUTCMonth() === month - 1 && parsed.getUTCDate() === day
+    ? year * 12 + month - 1
+    : null;
+}
+
+/** Months (YYYY-MM) a slot touches. None when either date cannot be read. */
 function slotMonths({ startDate, endDate }: RequestSlot) {
-  const last = endDate.slice(0, 7);
+  const first = monthIndex(startDate);
+  const last = monthIndex(endDate);
+  if (first === null || last === null) return [];
   const months: string[] = [];
-  let [year, month] = startDate.split("-").map(Number) as [number, number];
-  for (;;) {
-    const current = `${year}-${String(month).padStart(2, "0")}`;
-    if (current > last) return months;
-    months.push(current);
-    month += 1;
-    if (month > 12) {
-      month = 1;
-      year += 1;
-    }
+  for (let index = first; index <= last; index++) {
+    const year = String(Math.floor(index / 12)).padStart(4, "0");
+    months.push(`${year}-${String((index % 12) + 1).padStart(2, "0")}`);
   }
+  return months;
 }
 
 const requestMonths = (request: BookingRequest) =>

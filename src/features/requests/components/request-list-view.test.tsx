@@ -7,7 +7,9 @@ import {
   within,
 } from "@testing-library/react";
 import { describe, expect, it, mock } from "bun:test";
+import { toBookingRequest } from "../lib/map-request";
 import { DEFAULT_REQUEST_QUERY, queryRequests } from "../lib/requests";
+import { SAMPLE_REQUESTS } from "../lib/sample-requests";
 import { RequestListView, RequestResults } from "./request-list-view";
 
 async function renderList() {
@@ -28,49 +30,79 @@ const tableIds = () =>
 const noop = () => undefined;
 
 describe("RequestListView", () => {
-  it("shows each request with its type, places, status and link", async () => {
+  it("shows each request with its type, place, dates, status and link", async () => {
     const table = await renderList();
-    const link = within(table).getByRole("link", { name: /0133/ });
-    expect(link).toHaveAttribute("href", "/requests/0133");
+    const link = within(table).getByRole("link", {
+      name: "ดูคำขอ 17 ENG 100/โถงชั้น 12",
+    });
+    expect(link).toHaveAttribute("href", "/requests/17");
 
     const rows = within(link.closest("tbody")!);
-    expect(rows.getByText("รูปแบบอื่น")).toBeInTheDocument();
-    expect(rows.getByText("ENG100 Large Meeting Room")).toBeInTheDocument();
-    expect(rows.getByText("รอดำเนินการ")).toBeInTheDocument();
+    expect(rows.getByText("ประจำสัปดาห์")).toBeInTheDocument();
+    expect(rows.getByText("ENG 100/โถงชั้น 12")).toBeInTheDocument();
+    expect(rows.getByText("1/8/2026 - 31/8/2026")).toBeInTheDocument();
+    expect(rows.getByText("TUE, THU")).toBeInTheDocument();
+    expect(rows.getByText("16:00 - 20:00")).toBeInTheDocument();
+    expect(rows.getByText("ยกเลิก")).toBeInTheDocument();
   });
 
-  it("shows a rejected request as ยกเลิก in the table and the cards", async () => {
-    const table = await renderList();
-    const row = within(table).getByRole("link", { name: /0132/ });
+  it("heads each card with the place, under the request ID", async () => {
+    await renderList();
+    const heading = screen.getByRole("heading", { name: /ดูคำขอ 18 / });
+    expect(heading).toHaveTextContent("ลานเกียร์");
+    const card = within(heading.closest("li")!);
+    expect(card.getByText("รหัสคำขอ 18")).toBeInTheDocument();
+    expect(card.getByRole("link")).toHaveAccessibleName("ดูคำขอ 18 ลานเกียร์");
+    // The heading already names the place.
+    expect(card.queryByText("สถานที่")).not.toBeInTheDocument();
+  });
+
+  it("finds a request by its project name but never shows it or the requester", async () => {
+    await renderList();
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "lunch concert" },
+    });
+    await waitFor(() => expect(tableIds()).toEqual(["18"]));
+    expect(screen.queryByText(/Lunch Concert/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Test User/)).not.toBeInTheDocument();
+  });
+
+  it("lists a request without dates, and skips it in the month filter", async () => {
+    await renderList();
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "volunteer fair" },
+    });
+    await waitFor(() => expect(tableIds()).toEqual(["9"]));
     expect(
-      within(row.closest("tbody")!).getByText("ยกเลิก"),
+      within(screen.getByRole("table")).getByText("-"),
     ).toBeInTheDocument();
 
-    const card = screen.getByRole("link", { name: "ซ้อมนำเสนอโครงงาน" });
-    expect(within(card.closest("li")!).getByText("ยกเลิก")).toBeInTheDocument();
-    expect(screen.queryByText("ไม่อนุมัติ")).not.toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("เดือนที่ใช้งาน"), {
+      target: { value: "2026-07" },
+    });
+    await screen.findByText("ไม่พบคำขอที่ตรงกับตัวกรอง");
   });
 
   it("filters by status chip and keeps the counts", async () => {
     await renderList();
-    fireEvent.click(screen.getByRole("button", { name: "ยกเลิก (4)" }));
+    fireEvent.click(screen.getByRole("button", { name: "ยกเลิก (7)" }));
     await waitFor(() =>
-      expect(tableIds()).toEqual(["0134", "0132", "0128", "0126"]),
+      expect(tableIds()).toEqual(["17", "15", "19", "14", "7", "4", "10"]),
     );
     expect(
-      screen.getByRole("button", { name: "อนุมัติแล้ว (6)" }),
+      screen.getByRole("button", { name: "อนุมัติแล้ว (9)" }),
     ).toBeInTheDocument();
   });
 
   it("goes back to page 1 when a filter changes", async () => {
     await renderList();
     fireEvent.click(screen.getByRole("button", { name: "หน้า 2" }));
-    await waitFor(() => expect(tableIds()).toEqual(["0126", "0125"]));
+    await waitFor(() => expect(tableIds()[0]).toBe("9"));
 
     fireEvent.change(screen.getByLabelText("ประเภทคำขอ"), {
-      target: { value: "multi-day" },
+      target: { value: "weekly" },
     });
-    await waitFor(() => expect(tableIds()).toEqual(["0135", "0131"]));
+    await waitFor(() => expect(tableIds()).toEqual(["17", "14", "12"]));
     expect(screen.getByRole("button", { name: "หน้า 1" })).toHaveAttribute(
       "aria-current",
       "page",
@@ -79,12 +111,12 @@ describe("RequestListView", () => {
 
   it("opens a request once from any cell or from its ID link", async () => {
     const table = await renderList();
-    const link = within(table).getByRole("link", { name: /0133/ });
+    const link = within(table).getByRole("link", { name: /ดูคำขอ 18 / });
     // Stops next/link from navigating: there is no router in the test.
     const onClick = mock((event: Event) => event.preventDefault());
     link.addEventListener("click", onClick);
 
-    fireEvent.click(within(table).getByText("ENG100 Large Meeting Room"));
+    fireEvent.click(within(table).getByText("ลานเกียร์"));
     expect(onClick).toHaveBeenCalledTimes(1);
     fireEvent.click(link);
     expect(onClick).toHaveBeenCalledTimes(2);
@@ -132,6 +164,21 @@ describe("RequestResults", () => {
     );
     expect(screen.getByText("คุณยังไม่มีคำขอ")).toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("shows a rejected request as ยกเลิก in the table and the cards", () => {
+    const rejected = toBookingRequest({
+      ...SAMPLE_REQUESTS[0]!,
+      status: "rejected",
+    });
+    render(
+      <RequestResults
+        {...props}
+        data={queryRequests([rejected], DEFAULT_REQUEST_QUERY)}
+      />,
+    );
+    expect(screen.getAllByText("ยกเลิก")).toHaveLength(2);
+    expect(screen.queryByText("ไม่อนุมัติ")).not.toBeInTheDocument();
   });
 
   it("shows a failure and lets the person retry", () => {

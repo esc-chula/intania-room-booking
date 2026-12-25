@@ -1,6 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { BOOKING_STATUSES, BOOKING_TYPES } from "@/domain/booking";
-import { formatDates, formatMonth, formatWeekdays } from "./format";
+import {
+  formatDates,
+  formatMonth,
+  formatTimes,
+  formatWeekdays,
+} from "./format";
 import {
   DEFAULT_REQUEST_QUERY,
   PAGE_SIZE,
@@ -8,7 +12,6 @@ import {
   type BookingRequest,
   type RequestQuery,
 } from "./requests";
-import { SAMPLE_REQUESTS } from "./sample-requests";
 
 function request(
   id: string,
@@ -19,13 +22,13 @@ function request(
     title: `Activity ${id}`,
     type: "single-day",
     status: "pending",
-    submittedAt: `2026-10-${id}T09:00:00+07:00`,
+    submittedAt: `2026-10-${id}`,
     slots: [
       {
         location: "ENG3 301",
-        startDate: "2026-11-02",
-        endDate: "2026-11-02",
-        startTime: "09:00",
+        startDate: "2/11/2026",
+        endDate: "2/11/2026",
+        startTime: "9:00",
         endTime: "10:00",
       },
     ],
@@ -66,11 +69,24 @@ describe("queryRequests", () => {
   it("matches every month a booking touches, across a new year", () => {
     const [slot] = request("01").slots;
     const long = request("01", {
-      slots: [{ ...slot!, startDate: "2026-11-30", endDate: "2027-01-01" }],
+      slots: [{ ...slot!, startDate: "30/11/2026", endDate: "1/1/2027" }],
     });
     expect(run([long]).months).toEqual(["2027-01", "2026-12", "2026-11"]);
     expect(ids([long], { month: "2026-12" })).toEqual(["01"]);
     expect(ids([long], { month: "2027-02" })).toEqual([]);
+  });
+
+  it.each([
+    ["", ""],
+    ["31/2/2027", "31/2/2027"],
+    ["2/11/2026", "31/2/2027"],
+    ["not a date", "2/11/2026"],
+  ])("skips the months of %p - %p but still lists it", (startDate, endDate) => {
+    const [slot] = request("01").slots;
+    const bad = request("01", { slots: [{ ...slot!, startDate, endDate }] });
+    expect(run([bad]).months).toEqual([]);
+    expect(ids([bad])).toEqual(["01"]);
+    expect(ids([bad], { month: "2026-11" })).toEqual([]);
   });
 
   it("filters by type", () => {
@@ -95,25 +111,26 @@ describe("queryRequests", () => {
   });
 });
 
-describe("SAMPLE_REQUESTS", () => {
-  it("covers every booking type and status with unique IDs", () => {
-    const types = new Set(SAMPLE_REQUESTS.map((item) => item.type));
-    const statuses = new Set(SAMPLE_REQUESTS.map((item) => item.status));
-    expect(types.size).toBe(BOOKING_TYPES.length);
-    expect(statuses.size).toBe(BOOKING_STATUSES.length);
-    expect(new Set(SAMPLE_REQUESTS.map((item) => item.id)).size).toBe(
-      SAMPLE_REQUESTS.length,
-    );
-  });
-});
-
 describe("format", () => {
-  it("follows the design's dates, weekdays and months", () => {
-    const [slot] = request("01").slots;
-    expect(formatDates(slot!)).toBe("02/11/2026");
-    expect(formatDates({ ...slot!, endDate: "2026-12-01" })).toBe(
-      "02/11/2026 - 01/12/2026",
+  const [slot] = request("01").slots;
+
+  it("shows dates and times as sent, once when both ends match", () => {
+    expect(formatDates(slot!)).toBe("2/11/2026");
+    expect(formatDates({ ...slot!, endDate: "1/12/2026" })).toBe(
+      "2/11/2026 - 1/12/2026",
     );
+    expect(formatDates({ ...slot!, endDate: "31/2/2027" })).toBe(
+      "2/11/2026 - 31/2/2027",
+    );
+    expect(formatTimes(slot!)).toBe("9:00 - 10:00");
+  });
+
+  it("shows - for an empty date", () => {
+    expect(formatDates({ ...slot!, startDate: "", endDate: "" })).toBe("-");
+    expect(formatDates({ ...slot!, endDate: "" })).toBe("2/11/2026 - -");
+  });
+
+  it("follows the design's weekdays and months", () => {
     expect(formatWeekdays({ ...slot!, weekdays: [0, 1] })).toBe("MON, TUE");
     expect(formatWeekdays({ ...slot!, weekdays: [0, 1, 2, 3, 4, 5, 6] })).toBe(
       "MON, TUE, WED, THU, FRI, SAT, SUN",

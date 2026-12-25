@@ -1,6 +1,14 @@
 import type { RequestSlot } from "./requests";
 
-const WEEKDAYS = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"] as const;
+export const WEEKDAYS = [
+  "MON",
+  "TUE",
+  "WED",
+  "THU",
+  "FRI",
+  "SAT",
+  "SUN",
+] as const;
 
 const MONTHS = [
   "มกราคม",
@@ -17,17 +25,16 @@ const MONTHS = [
   "ธันวาคม",
 ] as const;
 
-/** 2026-05-14 -> 14/05/2026 */
-const formatDate = (iso: string) => iso.split("-").reverse().join("/");
+// Dates and times are shown exactly as they were sent.
+const formatRange = (start: string, end: string) =>
+  start === end ? start || "-" : `${start || "-"} - ${end || "-"}`;
 
-/** "14/05/2026", or "14/05/2026 - 01/06/2026" for more than one day. */
+/** "14/5/2026", or "14/5/2026 - 1/6/2026" for more than one day. */
 export const formatDates = ({ startDate, endDate }: RequestSlot) =>
-  startDate === endDate
-    ? formatDate(startDate)
-    : `${formatDate(startDate)} - ${formatDate(endDate)}`;
+  formatRange(startDate, endDate);
 
 export const formatTimes = ({ startTime, endTime }: RequestSlot) =>
-  `${startTime} - ${endTime}`;
+  formatRange(startTime, endTime);
 
 /** "MON, TUE", or "" when the booking does not repeat by weekday. */
 export const formatWeekdays = ({ weekdays = [] }: RequestSlot) =>
