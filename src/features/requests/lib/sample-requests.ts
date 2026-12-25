@@ -3,7 +3,7 @@ import type { SheetBookingItem } from "./map-request";
 // Made-up bookings, used until the API has a request history endpoint. Shaped
 // like the API's sheet booking items, with the mock-only fields that
 // SheetBookingItem lists. Row 9 has no dates on purpose.
-export const SAMPLE_REQUESTS: SheetBookingItem[] = [
+const ROWS = [
   {
     id: "1",
     name: "Test User 01",
@@ -304,4 +304,38 @@ export const SAMPLE_REQUESTS: SheetBookingItem[] = [
     weekdays: [],
     submitted_at: "2026-07-15",
   },
-];
+] satisfies Partial<SheetBookingItem>[];
+
+/** Three days after a YYYY-MM-DD date. */
+function threeDaysAfter(date: string) {
+  const day = new Date(date);
+  day.setUTCDate(day.getUTCDate() + 3);
+  return day.toISOString().slice(0, 10);
+}
+
+// What the details page needs on top of the rows, made from the row number so
+// that nothing can match a real person. Optional fields are empty in some rows.
+export const SAMPLE_REQUESTS: SheetBookingItem[] = ROWS.map((row, index) => {
+  const number = String(index + 1).padStart(2, "0");
+  const finished = row.status !== "pending";
+  return {
+    ...row,
+    submitted_time: `10:${number}`,
+    finished_at: finished ? threeDaysAfter(row.submitted_at) : "",
+    finished_time: finished ? `14:${number}` : "",
+    requester_type: "โครงการ",
+    purpose: `กิจกรรมตัวอย่าง ${number}`,
+    project_code: index % 3 === 0 ? "" : `00${number}`,
+    name_prefix: index % 2 === 0 ? "นาย (Mr.)" : "นางสาว (Ms.)",
+    name_en: row.name,
+    student_id: `600000${number}21`,
+    year: String((index % 4) + 1),
+    department: "วิศวกรรมคอมพิวเตอร์",
+    group: `กรุ๊ป ${index + 1}`,
+    phone: `000-000-00${number}`,
+    email: `test.user${number}@example.com`,
+    line_id: index % 2 === 0 ? `test.user${number}` : "",
+    equipment: index % 2 === 0 ? "ไมโครโฟน 2 ตัว และโปรเจกเตอร์" : "",
+    other_details: "",
+  };
+});

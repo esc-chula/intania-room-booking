@@ -28,7 +28,32 @@ export type BookingRequest = {
   status: BookingStatus;
   /** YYYY-MM-DD */
   submittedAt: string;
+  /** HH:MM */
+  submittedTime: string;
+  /** When it was approved, rejected or cancelled. Empty while pending. */
+  finishedAt: string;
+  finishedTime: string;
   slots: RequestSlot[];
+  details: RequestDetails;
+};
+
+/** Only for the details page. An empty value was not given. */
+export type RequestDetails = {
+  requesterType: string;
+  purpose: string;
+  projectCode: string;
+  namePrefix: string;
+  requesterName: string;
+  englishName: string;
+  studentId: string;
+  yearLevel: string;
+  department: string;
+  group: string;
+  phone: string;
+  email: string;
+  lineId: string;
+  equipment: string;
+  otherDetails: string;
 };
 
 export type RequestSort = "newest" | "oldest";

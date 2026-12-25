@@ -4,6 +4,7 @@ import { toBookingRequest, type SheetBookingItem } from "./map-request";
 import { SAMPLE_REQUESTS } from "./sample-requests";
 
 const item: SheetBookingItem = {
+  ...SAMPLE_REQUESTS[0]!,
   id: "7",
   name: "Test Requester",
   room: "ENG 3/Test room",
@@ -20,9 +21,11 @@ const item: SheetBookingItem = {
 };
 
 describe("toBookingRequest", () => {
-  // toEqual also proves that the requester and the conflict are left out.
   it("maps the API's fields and keeps dates, times and rejected as sent", () => {
-    expect(toBookingRequest(item)).toEqual({
+    const request = toBookingRequest(item);
+    expect(request).not.toHaveProperty("conflicted");
+    expect(request.details.requesterName).toBe("Test Requester");
+    expect(request).toMatchObject({
       id: "7",
       title: "Test project",
       type: "weekly",
@@ -62,5 +65,13 @@ describe("SAMPLE_REQUESTS", () => {
     expect(new Set(requests.map((request) => request.id)).size).toBe(
       requests.length,
     );
+  });
+
+  it("has a made-up student ID and a finish time only when finished", () => {
+    for (const item of SAMPLE_REQUESTS) {
+      expect(item.student_id).toMatch(/^6\d{7}21$/);
+      expect(item.finished_at !== "").toBe(item.status !== "pending");
+      expect(item.finished_time !== "").toBe(item.status !== "pending");
+    }
   });
 });

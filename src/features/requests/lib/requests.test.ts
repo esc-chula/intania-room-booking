@@ -5,6 +5,7 @@ import {
   formatTimes,
   formatWeekdays,
 } from "./format";
+import { toBookingRequest } from "./map-request";
 import {
   DEFAULT_REQUEST_QUERY,
   PAGE_SIZE,
@@ -12,6 +13,7 @@ import {
   type BookingRequest,
   type RequestQuery,
 } from "./requests";
+import { SAMPLE_REQUESTS } from "./sample-requests";
 
 function request(
   id: string,
@@ -23,6 +25,10 @@ function request(
     type: "single-day",
     status: "pending",
     submittedAt: `2026-10-${id}`,
+    submittedTime: "10:00",
+    finishedAt: "",
+    finishedTime: "",
+    details: toBookingRequest(SAMPLE_REQUESTS[0]!).details,
     slots: [
       {
         location: "ENG3 301",

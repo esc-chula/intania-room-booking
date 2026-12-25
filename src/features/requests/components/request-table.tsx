@@ -3,9 +3,10 @@ import Link from "next/link";
 import { StatusBadge } from "@/components/status-badge";
 import { BOOKING_TYPE_LABELS, toRequesterStatus } from "@/domain/booking";
 import { cn } from "@/lib/utils";
-import { formatDates, formatTimes, formatWeekdays } from "../lib/format";
+import { formatTimes } from "../lib/format";
 import { SURFACE_STATES } from "../lib/interaction";
-import type { BookingRequest, RequestSlot } from "../lib/requests";
+import type { BookingRequest } from "../lib/requests";
+import { SlotDates } from "./slot-dates";
 
 const requestHref = (request: BookingRequest) =>
   `/requests/${encodeURIComponent(request.id)}`;
@@ -181,15 +182,5 @@ function CardField({
       <dt className="text-sm leading-6 text-muted-foreground">{label}</dt>
       <dd className="break-words">{children}</dd>
     </div>
-  );
-}
-
-function SlotDates({ slot }: { slot: RequestSlot }) {
-  const weekdays = formatWeekdays(slot);
-  return (
-    <>
-      {formatDates(slot)}
-      {weekdays ? <span className="block text-primary">{weekdays}</span> : null}
-    </>
   );
 }

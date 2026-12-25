@@ -47,3 +47,7 @@ export type RequesterStatus = Exclude<BookingStatus, "rejected">;
 export function toRequesterStatus(status: BookingStatus): RequesterStatus {
   return status === "rejected" ? "cancelled" : status;
 }
+
+/** Whether the person who asked can still cancel. Finished requests stay as they are. */
+export const canCancel = (status: BookingStatus) =>
+  status === "pending" || status === "approved";
