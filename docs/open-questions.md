@@ -32,6 +32,7 @@ Decisions the team needs before, or while, building. Add new ones here. When one
 | 26 | The user availability page (`/availability`) has no design. Should users see project names and OS's overlap status (จองซ้อน), and the cancelled bookings? | Users see project titles (product owner, 2026-11-09). Overlap status and the rest still open | Users see titles, time slot and status, no จองซ้อน |
 | 34 | ESC3-6 asks for "all four booking types" without naming them. Are they the four รูปแบบ values in the request history design (ภายใน 1 วัน, ต่อเนื่องหลายวัน, ประจำสัปดาห์, รูปแบบอื่น)? How do they relate to the five services in Epic 1 story 1? | TBD | Yes, as `BOOKING_TYPES` in `src/domain/booking.ts`. They are separate from the services, and the list shows room bookings only |
 | 35 | Can a person cancel a request after its date has passed? ESC3-6 lets pending and approved requests be cancelled and does not mention the date. | TBD | Yes, at any time (see `canCancel` in `src/domain/booking.ts`) |
+| 36 | What do users see as a request's ID and activity name once the API serves requests? Its `requests` table has a UUID and no short number, and no title: the closest are `project_name` and `purpose`. | TBD | The sample data's short ID and `project_name` (see `src/features/requests/lib/map-request.ts`) |
 
 ## Deployment
 
