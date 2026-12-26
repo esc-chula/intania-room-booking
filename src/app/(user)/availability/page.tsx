@@ -1,6 +1,6 @@
 import { PageHeader } from "@/components/layout/page-header";
 import { AvailabilityView } from "@/features/availability/components/availability-view";
-import { todayInBangkok } from "@/features/availability/lib/dates";
+import { todayInBangkok } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 

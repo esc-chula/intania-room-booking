@@ -182,3 +182,40 @@ export function displayToIso(text: string) {
   const iso = toIso(year, month, day);
   return fromUtc(toUtc(iso)) === iso ? iso : null;
 }
+
+/** 2026-10-26 -> "26 ตุลาคม 2569". User screens show Buddhist years. */
+export function formatThaiDate(iso: string) {
+  const { year, month, day } = parse(iso);
+  return `${day} ${THAI_MONTHS[month - 1]!} ${year + 543}`;
+}
+
+export const isWeekend = (iso: string) =>
+  [0, 6].includes(new Date(toUtc(iso)).getUTCDay());
+
+/** Monday is 0, as in WEEKDAY_LABELS. */
+export const weekdayIndex = (iso: string) =>
+  (new Date(toUtc(iso)).getUTCDay() + 6) % 7;
+
+/** 2026-10-23 -> "23 ต.ค." */
+export const formatThaiShortDate = (iso: string) =>
+  new Intl.DateTimeFormat("th-TH", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  }).format(new Date(toUtc(iso)));
+
+export const WEEKDAY_SHORT_LABELS = [
+  "จ.",
+  "อ.",
+  "พ.",
+  "พฤ.",
+  "ศ.",
+  "ส.",
+  "อา.",
+] as const;
+
+/** 2026-10-26 -> "ตุลาคม 2569" */
+export function formatThaiMonth(iso: string) {
+  const { year, month } = parse(iso);
+  return `${THAI_MONTHS[month - 1]!} ${year + 543}`;
+}
