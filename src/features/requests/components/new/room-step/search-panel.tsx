@@ -5,6 +5,7 @@ import { CheckboxList } from "@/components/checkbox-list";
 import { DatePickerField } from "@/components/date-picker-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
 import {
   Popover,
   PopoverContent,
@@ -16,7 +17,6 @@ import { cn } from "@/lib/utils";
 import type { Filters } from "../../../lib/draft";
 import { BUILDINGS, EQUIPMENT } from "../../../lib/sample-rooms";
 import { Panel } from "../panel";
-import { SelectField } from "../fields";
 import { TimeFields } from "./time-fields";
 
 export function SearchPanel({
@@ -55,23 +55,17 @@ export function SearchPanel({
             onChange={(date) => set({ date })}
           />
           <TimeFields value={value} onChange={set} />
-          <label className="flex flex-col gap-2 text-sm leading-6 font-medium">
-            ความจุขั้นต่ำ
-            <Input
-              type="number"
-              inputMode="numeric"
-              min={1}
-              value={value.minCapacity}
-              onChange={(event) => set({ minCapacity: event.target.value })}
-              className={cn(
-                "group flex h-11.5 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-sm border border-field-border bg-card px-3 text-left text-base outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-primary data-[state=open]:ring-2 data-[state=open]:ring-primary data-[state=open]:ring-offset-2",
-                "font-normal lg:h-11.5 lg:text-base",
-              )}
-            />
-          </label>
+          <Input
+            label="ความจุขั้นต่ำ"
+            type="number"
+            inputMode="numeric"
+            min={1}
+            value={value.minCapacity}
+            onChange={(event) => set({ minCapacity: event.target.value })}
+          />
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] lg:items-end">
-          <SelectField
+          <Select
             label="ตึก/สถานที่"
             // Radix keeps "" for "nothing chosen", so "all" stands in for it.
             value={value.building || "all"}
