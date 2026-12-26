@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const STEPS = ["เลือกห้อง", "กรอกรายละเอียด", "ตรวจสอบข้อมูล"];
@@ -16,6 +17,7 @@ export function Stepper({
     <ol className="grid grid-cols-3 gap-2 rounded-lg border bg-card p-2 md:p-4">
       {STEPS.map((label, index) => {
         const active = index === current;
+        const done = index < current;
         return (
           <li key={label}>
             <button
@@ -31,10 +33,16 @@ export function Stepper({
               <span
                 className={cn(
                   "grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold",
-                  active ? "bg-primary text-primary-foreground" : "bg-muted",
+                  active || done
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-muted",
                 )}
               >
-                {index + 1}
+                {done ? (
+                  <Check aria-label="เสร็จแล้ว" className="size-4" />
+                ) : (
+                  index + 1
+                )}
               </span>
               {label}
             </button>

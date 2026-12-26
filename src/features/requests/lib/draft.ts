@@ -1,6 +1,8 @@
 import { z } from "zod";
+import type { SessionUser } from "@/domain/auth";
 import { slotError } from "@/domain/booking-rules";
 import { addDays, weekdayIndex } from "@/lib/dates";
+import { detailsSchema, emptyDetails } from "./details";
 import { SAMPLE_ROOMS } from "./sample-rooms";
 
 const filtersSchema = z.object({
@@ -51,6 +53,10 @@ const entrySchema = z.object({
 });
 
 const draftSchema = z.object({
+  /** Id of the person who wrote it, so no one else is shown it. */
+  owner: z.string(),
+  /** Step 2. */
+  details: detailsSchema,
   step: z.number().int().min(0).max(2),
   /** What the search form shows. */
   form: filtersSchema,
@@ -70,7 +76,7 @@ export type Draft = z.infer<typeof draftSchema>;
 export type Entry = z.infer<typeof entrySchema>;
 export type Pattern = Draft["pattern"];
 
-export function emptyDraft(date: string): Draft {
+export function emptyDraft(date: string, user?: SessionUser): Draft {
   const filters = {
     date,
     start: "13:00",
@@ -80,6 +86,8 @@ export function emptyDraft(date: string): Draft {
     equipment: [],
   };
   return {
+    owner: user?.id ?? "",
+    details: emptyDetails(user),
     step: 0,
     form: filters,
     applied: filters,
@@ -91,13 +99,15 @@ export function emptyDraft(date: string): Draft {
 }
 
 // sessionStorage keeps the answers when the person leaves the form and comes
-// back, or reloads. Add nothing personal here without clearing it on sign-out.
+// back, or reloads. It holds personal data, so signing out clears it and only
+// its owner gets it back.
 const KEY = "new-request-draft";
 
-export function loadDraft(): Draft | null {
+export function loadDraft(owner: string): Draft | null {
   try {
     const stored = sessionStorage.getItem(KEY);
-    return stored ? draftSchema.parse(JSON.parse(stored)) : null;
+    const draft = stored ? draftSchema.parse(JSON.parse(stored)) : null;
+    return draft?.owner === owner ? draft : null;
   } catch {
     return null;
   }
