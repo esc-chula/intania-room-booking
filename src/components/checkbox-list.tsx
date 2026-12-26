@@ -13,6 +13,8 @@ type CheckboxListProps = {
   /** Adds "เลือกทั้งหมด" beside "ล้าง", as in the dropdown filter. */
   showSelectAll?: boolean;
   className?: string;
+  /** Off for a short list in a form, where the designs have no "ล้าง". */
+  showClear?: boolean;
   /** Padding of each row. The default matches the dropdown filter. */
   itemClassName?: string;
 };
@@ -24,6 +26,7 @@ export function CheckboxList({
   value,
   onChange,
   showSelectAll = false,
+  showClear = true,
   className,
   itemClassName = "py-1.5",
 }: CheckboxListProps) {
@@ -67,27 +70,29 @@ export function CheckboxList({
           );
         })}
       </ul>
-      <div className="flex items-center justify-between pt-1 text-xs">
-        {showSelectAll ? (
+      {showClear ? (
+        <div className="flex items-center justify-between pt-1 text-xs">
+          {showSelectAll ? (
+            <button
+              type="button"
+              className="min-h-11 min-w-11 px-2 text-primary hover:underline lg:min-h-0 lg:min-w-0 lg:px-1"
+              onClick={() => onChange(options.map((option) => option.value))}
+            >
+              เลือกทั้งหมด
+            </button>
+          ) : (
+            <span />
+          )}
           <button
             type="button"
-            className="min-h-11 min-w-11 px-2 text-primary hover:underline lg:min-h-0 lg:min-w-0 lg:px-1"
-            onClick={() => onChange(options.map((option) => option.value))}
+            className="min-h-11 min-w-11 px-2 text-primary hover:underline disabled:text-muted-foreground disabled:no-underline lg:min-h-0 lg:min-w-0 lg:px-1"
+            disabled={value.length === 0}
+            onClick={() => onChange([])}
           >
-            เลือกทั้งหมด
+            ล้าง
           </button>
-        ) : (
-          <span />
-        )}
-        <button
-          type="button"
-          className="min-h-11 min-w-11 px-2 text-primary hover:underline disabled:text-muted-foreground disabled:no-underline lg:min-h-0 lg:min-w-0 lg:px-1"
-          disabled={value.length === 0}
-          onClick={() => onChange([])}
-        >
-          ล้าง
-        </button>
-      </div>
+        </div>
+      ) : null}
     </div>
   );
 }

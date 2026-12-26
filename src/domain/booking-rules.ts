@@ -22,6 +22,12 @@ export function timeSlots(date: string) {
   }).filter((time) => time >= open && time <= close);
 }
 
+/** OS accepts engineering project codes only, which end in 21. */
+export function projectCodeError(code: string) {
+  if (!code.trim()) return "กรุณากรอกรหัสโครงการ";
+  return code.trim().endsWith("21") ? null : "รหัสโครงการต้องลงท้ายด้วย 21";
+}
+
 export type TimeSlot = { date: string; start: string; end: string };
 
 /** Why a slot cannot be booked, in words for the user, or null when it can. */

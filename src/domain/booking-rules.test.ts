@@ -1,5 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { earliestBookingDate, slotError, timeSlots } from "./booking-rules";
+import {
+  earliestBookingDate,
+  slotError,
+  timeSlots,
+  projectCodeError,
+} from "./booking-rules";
 
 const today = "2026-10-10";
 const slot = { date: "2026-10-26", start: "18:00", end: "20:00" };
@@ -19,5 +24,15 @@ describe("booking rules", () => {
 
   it("needs the end after the start", () => {
     expect(slotError({ ...slot, end: "18:00" }, today)).not.toBeNull();
+  });
+});
+
+describe("projectCodeError", () => {
+  it("accepts only codes ending in 21", () => {
+    expect(projectCodeError("6921")).toBeNull();
+    expect(projectCodeError(" 6921 ")).toBeNull();
+    expect(projectCodeError("6912")).not.toBeNull();
+    expect(projectCodeError("2169")).not.toBeNull();
+    expect(projectCodeError("")).not.toBeNull();
   });
 });

@@ -1,29 +1,5 @@
-import { useId, type ComponentProps } from "react";
-import { Select } from "@/components/ui/select";
 import { timeSlots, type TimeSlot } from "@/domain/booking-rules";
-import { cn } from "@/lib/utils";
-
-export function SelectField({
-  label,
-  labelClassName,
-  ...props
-}: ComponentProps<typeof Select> & {
-  label: string;
-  labelClassName?: string;
-}) {
-  const id = useId();
-  return (
-    <div className="flex flex-col gap-2">
-      <label
-        htmlFor={id}
-        className={cn("text-sm leading-6 font-medium", labelClassName)}
-      >
-        {label}
-      </label>
-      <Select id={id} {...props} />
-    </div>
-  );
-}
+import { SelectField } from "../fields";
 
 /** The start and end pickers, offering the half hours open on the date. */
 export function TimeFields({

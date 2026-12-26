@@ -17,7 +17,7 @@ import { Panel } from "../panel";
 import { RoomDetails } from "./room-details";
 import { RoomList } from "./room-list";
 import { SearchPanel } from "./search-panel";
-import { ToggleChip } from "./toggle-chip";
+import { ToggleChip } from "../toggle-chip";
 
 export function RoomStep({
   draft,

@@ -16,7 +16,8 @@ import { cn } from "@/lib/utils";
 import type { Filters } from "../../../lib/draft";
 import { BUILDINGS, EQUIPMENT } from "../../../lib/sample-rooms";
 import { Panel } from "../panel";
-import { SelectField, TimeFields } from "./time-fields";
+import { SelectField } from "../fields";
+import { TimeFields } from "./time-fields";
 
 export function SearchPanel({
   value,
@@ -62,10 +63,9 @@ export function SearchPanel({
               min={1}
               value={value.minCapacity}
               onChange={(event) => set({ minCapacity: event.target.value })}
-              // 16px on phones, or iOS zooms the page on focus.
               className={cn(
-                "group flex h-11.5 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-sm border border-field-border bg-card px-3 text-left text-sm outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-primary data-[state=open]:ring-2 data-[state=open]:ring-primary data-[state=open]:ring-offset-2",
-                "text-base font-normal lg:h-11.5 lg:text-sm",
+                "group flex h-11.5 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-sm border border-field-border bg-card px-3 text-left text-base outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-primary data-[state=open]:ring-2 data-[state=open]:ring-primary data-[state=open]:ring-offset-2",
+                "font-normal lg:h-11.5 lg:text-base",
               )}
             />
           </label>
@@ -88,7 +88,7 @@ export function SearchPanel({
             <Popover>
               <PopoverTrigger
                 aria-label="อุปกรณ์"
-                className="group flex h-11.5 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-sm border border-field-border bg-card px-3 text-left text-sm outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-primary data-[state=open]:ring-2 data-[state=open]:ring-primary data-[state=open]:ring-offset-2"
+                className="group flex h-11.5 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-sm border border-field-border bg-card px-3 text-left text-base outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-primary data-[state=open]:ring-2 data-[state=open]:ring-primary data-[state=open]:ring-offset-2"
               >
                 <span className="truncate">
                   {value.equipment.join(", ") || "ไม่ระบุ"}

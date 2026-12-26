@@ -33,9 +33,11 @@ Decisions the team needs before, or while, building. Add new ones here. When one
 
 ## New request form
 
-| #   | Question                                                                                                                                                                              | Owner | Assumption until answered                         |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | ------------------------------------------------- |
-| 36  | The request designs show an end time of 20:30, but Epic 1 story 3 closes rooms at 20:00 and story 10 asks for a remark past 20:00. Can people book past 20:00 without an OS override? | TBD   | No, the choices stop at 20:00 (16:00 at weekends) |
+| #   | Question                                                                                                                                                                              | Owner | Assumption until answered                                            |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | -------------------------------------------------------------------- |
+| 36  | The request designs show an end time of 20:30, but Epic 1 story 3 closes rooms at 20:00 and story 10 asks for a remark past 20:00. Can people book past 20:00 without an OS override? | TBD   | No, the choices stop at 20:00 (16:00 at weekends)                    |
+| 37  | What are the real choices for title, year, department and group in step 2, and is the group required of User B and of fourth years and above?                                         | TBD   | Sample lists in `src/features/requests/lib/details.ts`, all required |
+| 38  | The User B design shows the late-use warning and remark while the box is unticked. Is the remark always required?                                                                     | TBD   | Always shown, required only when the box is ticked                   |
 
 ## Deployment
 
