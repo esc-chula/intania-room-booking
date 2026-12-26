@@ -69,7 +69,7 @@ export function DetailsStep({
               label="รหัสโครงการ"
               required
               inputMode="numeric"
-              hint="รหัสโครงการต้องลงท้ายด้วย 21"
+              hint="สำหรับ โครงการ / ESC69 / ชมรม • รหัสโครงการต้องลงท้ายด้วย 21"
               value={value.projectCode}
               error={
                 value.projectCode ? projectCodeError(value.projectCode) : null
@@ -126,7 +126,9 @@ export function DetailsStep({
           </div>
           <div className="flex items-center gap-3 rounded-sm bg-warning p-3 font-semibold text-warning-foreground">
             <TriangleAlert aria-hidden className="size-5 shrink-0" />
-            <span className="text-foreground">ระบุเวลาและเหตุผลลงในหมายเหตุ</span>
+            <span className="text-foreground">
+              ระบุเวลาและเหตุผลลงในหมายเหตุ
+            </span>
           </div>
           <TextAreaField
             label="หมายเหตุ"

@@ -20,8 +20,6 @@ import { DetailsStep } from "./details-step/details-step";
 import { RoomStep } from "./room-step/room-step";
 import { STEPS, Stepper } from "./stepper";
 
-const NEXT_LABELS = ["ถัดไป: ข้อมูลผู้จอง", "ถัดไป"];
-
 const ROOM_HEADER = {
   title: "สร้างคำขอใหม่",
   text: "เลือกห้องและช่วงเวลาที่ต้องการใช้งาน จากนั้นกรอกข้อมูลผู้จอง",
@@ -67,6 +65,9 @@ export function NewRequestForm({ user }: { user: SessionUser }) {
   // A saved step can stop being reachable, for example when its date passes.
   const step = Math.min(draft.step, reachable);
   const header = step === 0 ? ROOM_HEADER : DETAILS_HEADER;
+  const roomNextLabel = fullForm
+    ? "ถัดไป: เลือกอุปกรณ์"
+    : "ถัดไป: ข้อมูลผู้จอง";
   const goTo = (next: number) => {
     setDraft({ ...draft, step: next });
     window.scrollTo({ top: 0 });
@@ -104,11 +105,6 @@ export function NewRequestForm({ user }: { user: SessionUser }) {
       )}
 
       <div className="sticky bottom-0 -mx-4 border-t bg-background px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:static lg:mx-0 lg:border-0 lg:p-0">
-        {errors[step] ? (
-          <p className="mb-2 text-right text-sm text-muted-foreground">
-            {errors[step]}
-          </p>
-        ) : null}
         <div className="flex justify-between gap-2">
           {step === 0 ? (
             <Button asChild variant="outline" className="bg-card lg:h-11">
@@ -133,7 +129,7 @@ export function NewRequestForm({ user }: { user: SessionUser }) {
               onClick={() => goTo(step + 1)}
               className="lg:h-11"
             >
-              {NEXT_LABELS[step]}
+              {step === 0 ? roomNextLabel : "ถัดไป"}
               <ArrowRight aria-hidden />
             </Button>
           ) : null}
