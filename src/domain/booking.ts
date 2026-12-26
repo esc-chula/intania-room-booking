@@ -23,3 +23,31 @@ export const LOCATION_STATUSES = [
 export type LocationStatus = (typeof LOCATION_STATUSES)[number];
 
 export type UserRole = "os" | "user-a" | "user-b";
+
+// The values of the รูปแบบ column in the request history design. Not confirmed
+// as the four booking types yet, see open question 34.
+export const BOOKING_TYPES = [
+  "single-day",
+  "multi-day",
+  "weekly",
+  "custom",
+] as const;
+export type BookingType = (typeof BOOKING_TYPES)[number];
+
+export const BOOKING_TYPE_LABELS: Record<BookingType, string> = {
+  "single-day": "ภายใน 1 วัน",
+  "multi-day": "ต่อเนื่องหลายวัน",
+  weekly: "ประจำสัปดาห์",
+  custom: "รูปแบบอื่น",
+};
+
+export type RequesterStatus = Exclude<BookingStatus, "rejected">;
+
+/** The status shown to the person who asked: a rejected request reads as ยกเลิก. */
+export function toRequesterStatus(status: BookingStatus): RequesterStatus {
+  return status === "rejected" ? "cancelled" : status;
+}
+
+/** Whether the person who asked can still cancel. Finished requests stay as they are. */
+export const canCancel = (status: BookingStatus) =>
+  status === "pending" || status === "approved";

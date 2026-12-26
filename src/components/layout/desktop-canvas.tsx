@@ -30,7 +30,10 @@ export function DesktopCanvas({ children }: { children: ReactNode }) {
 
     function measure() {
       if (!el) return;
-      const viewport = document.documentElement.clientWidth; // excludes the scrollbar
+      // Includes the scrollbar, which covers a little of the right padding. A
+      // scale that followed the scrollbar would change the page height, which
+      // can remove the scrollbar and bring it back again, without end.
+      const viewport = window.innerWidth;
       if (viewport < DESKTOP_MIN) {
         setDesktop(false);
         setHeight(undefined);
@@ -60,8 +63,12 @@ export function DesktopCanvas({ children }: { children: ReactNode }) {
   const outerStyle: CSSProperties | undefined = desktop
     ? { height, overflow: "hidden" }
     : undefined;
-  const innerStyle: CSSProperties | undefined = desktop
+  // Children that size to the window divide by --canvas-scale, because the
+  // transform shrinks viewport units as well (see AppShell).
+  const innerStyle:
+    (CSSProperties & Record<"--canvas-scale", number>) | undefined = desktop
     ? {
+        "--canvas-scale": scale,
         width: DESIGN_WIDTH,
         transform: `scale(${scale})`,
         transformOrigin: "top left",
