@@ -74,6 +74,9 @@ export function NewRequestForm({ user }: { user: SessionUser }) {
   const reachable = firstIncomplete === -1 ? STEPS.length - 1 : firstIncomplete;
   // A saved step can stop being reachable, for example when its date passes.
   const step = Math.min(draft.step, reachable);
+  // Stay where the form was sent back to. Keeping the old number would jump
+  // forward by itself as soon as the last missing answer is typed.
+  if (step !== draft.step) setDraft({ ...draft, step });
   const header = [ROOM_HEADER, DETAILS_HEADER, REVIEW_HEADER][step]!;
   const roomNextLabel = fullForm
     ? "ถัดไป: เลือกอุปกรณ์"
