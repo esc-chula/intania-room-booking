@@ -125,18 +125,22 @@ export function DetailsStep({
               ต้องการใช้สถานที่เกินเวลาที่กำหนด
             </label>
           </div>
-          <div className="flex items-center gap-3 rounded-sm bg-warning p-3 font-semibold text-warning-foreground">
-            <TriangleAlert aria-hidden className="size-5 shrink-0" />
-            <span className="text-foreground">
-              ระบุเวลาและเหตุผลลงในหมายเหตุ
-            </span>
-          </div>
-          <Textarea
-            label="หมายเหตุ"
-            required={value.lateUse}
-            value={value.lateRemark}
-            onChange={(event) => set({ lateRemark: event.target.value })}
-          />
+          {value.lateUse ? (
+            <>
+              <div className="flex items-center gap-3 rounded-sm bg-warning p-3 font-semibold text-warning-foreground">
+                <TriangleAlert aria-hidden className="size-5 shrink-0" />
+                <span className="text-foreground">
+                  ระบุเวลาและเหตุผลลงในหมายเหตุ
+                </span>
+              </div>
+              <Textarea
+                label="หมายเหตุ"
+                required
+                value={value.lateRemark}
+                onChange={(event) => set({ lateRemark: event.target.value })}
+              />
+            </>
+          ) : null}
         </Panel>
       ) : null}
 
