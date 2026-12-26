@@ -116,7 +116,7 @@ export function ReviewStep({
           <DetailField label="ภาค (Department)">
             {details.department}
           </DetailField>
-          <DetailField label="กรูป (Group)">{details.group}</DetailField>
+          <DetailField label="กรุ๊ป (Group)">{details.group}</DetailField>
           <DetailField label="เบอร์โทรศัพท์">{details.phone}</DetailField>
           <DetailField label="email">{details.email}</DetailField>
           <DetailField label="ID Line (ถ้ามี)">{details.lineId}</DetailField>
