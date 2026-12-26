@@ -14,6 +14,11 @@ type SelectProps = Omit<
   value: string;
   onValueChange: (value: string) => void;
   options: SelectOption[];
+  /** Puts a label above the field. */
+  label?: string;
+  labelClassName?: string;
+  hint?: string;
+  required?: boolean;
 };
 
 // Follows the Select of the ESC design system (github.com/esc-chula/esc-ui).
@@ -22,12 +27,23 @@ function Select({
   onValueChange,
   options,
   className,
+  label,
+  labelClassName,
+  hint,
+  required,
+  id,
   ...props
 }: SelectProps) {
-  return (
+  const generatedId = React.useId();
+  const selectId = id ?? generatedId;
+
+  const select = (
     <SelectPrimitive.Root value={value} onValueChange={onValueChange}>
       <SelectPrimitive.Trigger
+        id={label ? selectId : id}
         data-slot="select"
+        aria-required={required}
+        aria-describedby={hint ? `${selectId}-note` : undefined}
         className={cn(
           "group flex h-11.5 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-sm border border-field-border bg-card px-3 text-left text-base outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-primary data-[state=open]:ring-2 data-[state=open]:ring-primary data-[state=open]:ring-offset-2",
           className,
@@ -67,6 +83,25 @@ function Select({
         </SelectPrimitive.Content>
       </SelectPrimitive.Portal>
     </SelectPrimitive.Root>
+  );
+  if (!label) return select;
+
+  return (
+    <div className="flex min-w-0 flex-col gap-2">
+      <label
+        htmlFor={selectId}
+        className={cn("text-sm leading-6 font-medium", labelClassName)}
+      >
+        {label}
+        {required ? <span aria-hidden> *</span> : null}
+      </label>
+      {select}
+      {hint ? (
+        <p id={`${selectId}-note`} className="text-xs text-muted-foreground">
+          {hint}
+        </p>
+      ) : null}
+    </div>
   );
 }
 

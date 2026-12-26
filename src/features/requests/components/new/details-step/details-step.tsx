@@ -2,6 +2,8 @@ import { useId } from "react";
 import { Info, TriangleAlert } from "lucide-react";
 import { CheckboxList } from "@/components/checkbox-list";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { projectCodeError } from "@/domain/booking-rules";
 import {
   attendeesError,
@@ -11,7 +13,6 @@ import {
   type Details,
 } from "../../../lib/details";
 import type { Draft } from "../../../lib/draft";
-import { TextAreaField, TextField } from "../fields";
 import { Panel } from "../panel";
 import { ToggleChip } from "../toggle-chip";
 import { BookerPanel } from "./booker-panel";
@@ -57,15 +58,15 @@ export function DetailsStep({
           </div>
         </fieldset>
         <div className="grid gap-4 md:grid-cols-[minmax(0,4fr)_minmax(0,3fr)]">
-          <TextField
+          <Input
             label={fullForm ? "ชื่อโครงการ" : "ชื่อกิจกรรม"}
             required
-            className={fullForm ? undefined : "md:col-span-2"}
+            wrapperClassName={fullForm ? undefined : "md:col-span-2"}
             value={value.activity}
-            onChange={(activity) => set({ activity })}
+            onChange={(event) => set({ activity: event.target.value })}
           />
           {fullForm ? (
-            <TextField
+            <Input
               label="รหัสโครงการ"
               required
               inputMode="numeric"
@@ -74,23 +75,23 @@ export function DetailsStep({
               error={
                 value.projectCode ? projectCodeError(value.projectCode) : null
               }
-              onChange={(projectCode) => set({ projectCode })}
+              onChange={(event) => set({ projectCode: event.target.value })}
             />
           ) : null}
-          <TextField
+          <Input
             label="วัตถุประสงค์ในการใช้"
             required
             value={value.purpose}
-            onChange={(purpose) => set({ purpose })}
+            onChange={(event) => set({ purpose: event.target.value })}
           />
-          <TextField
+          <Input
             label="จำนวนผู้เข้าร่วม"
             required
             inputMode="numeric"
             suffix="คน"
             value={value.attendees}
             error={value.attendees ? attendeesError(value.attendees) : null}
-            onChange={(attendees) => set({ attendees })}
+            onChange={(event) => set({ attendees: event.target.value })}
           />
         </div>
         {fullForm ? (
@@ -130,11 +131,11 @@ export function DetailsStep({
               ระบุเวลาและเหตุผลลงในหมายเหตุ
             </span>
           </div>
-          <TextAreaField
+          <Textarea
             label="หมายเหตุ"
             required={value.lateUse}
             value={value.lateRemark}
-            onChange={(lateRemark) => set({ lateRemark })}
+            onChange={(event) => set({ lateRemark: event.target.value })}
           />
         </Panel>
       ) : null}
@@ -147,19 +148,19 @@ export function DetailsStep({
           showClear={false}
           className="[&_[data-state=checked]]:border-primary [&_[data-state=checked]]:bg-primary"
         />
-        <TextAreaField
+        <Textarea
           label="หมายเหตุ"
           placeholder="ระบุรายละเอียดการใช้งานอุปกรณ์เพิ่มเติม"
           value={value.equipmentRemark}
-          onChange={(equipmentRemark) => set({ equipmentRemark })}
+          onChange={(event) => set({ equipmentRemark: event.target.value })}
         />
       </Panel>
 
       <Panel title="รายละเอียดเพิ่มเติม">
-        <TextAreaField
+        <Textarea
           label="หมายเหตุ (ถ้ามี)"
           value={value.remark}
-          onChange={(remark) => set({ remark })}
+          onChange={(event) => set({ remark: event.target.value })}
         />
       </Panel>
     </>

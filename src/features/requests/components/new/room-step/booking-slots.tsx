@@ -16,7 +16,7 @@ import {
 } from "../../../lib/draft";
 import { SAMPLE_ROOMS } from "../../../lib/sample-rooms";
 import { Panel } from "../panel";
-import { SelectField } from "../fields";
+import { Select } from "@/components/ui/select";
 import { TimeFields } from "./time-fields";
 import { ToggleChip } from "../toggle-chip";
 
@@ -113,7 +113,7 @@ export function BookingSlots({
                         : "lg:grid-cols-5",
                   )}
                 >
-                  <SelectField
+                  <Select
                     label="ห้อง"
                     labelClassName={labelClassName}
                     aria-invalid={invalid}
