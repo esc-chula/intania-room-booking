@@ -24,7 +24,7 @@ export function Panel({
         <div>
           <h2 className="text-xl font-semibold text-strong">{title}</h2>
           {description ? (
-            <p className="text-sm text-muted-foreground mt-1">{description}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{description}</p>
           ) : null}
         </div>
       ) : null}
