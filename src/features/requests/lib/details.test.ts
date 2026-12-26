@@ -3,7 +3,7 @@ import { detailsError, emptyDetails, type Details } from "./details";
 
 const complete: Details = {
   ...emptyDetails(),
-  organisation: "กรูป",
+  organisation: "กรุ๊ป",
   activity: "วิศวฯ อาสา",
   purpose: "ประชุม",
   attendees: "30",

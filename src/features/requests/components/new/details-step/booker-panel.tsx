@@ -78,7 +78,7 @@ export function BookerPanel({
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         <Select
-          label="กรูป (Group)"
+          label="กรุ๊ป (Group)"
           required
           value={value.group}
           onValueChange={(group) => onChange({ group })}
