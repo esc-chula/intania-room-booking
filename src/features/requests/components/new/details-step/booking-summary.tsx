@@ -1,7 +1,22 @@
 import { Info } from "lucide-react";
 import { formatThaiDate, WEEKDAY_LABELS } from "@/lib/dates";
-import { entriesOf, PATTERNS, type Draft } from "../../../lib/draft";
+import {
+  entriesOf,
+  PATTERNS,
+  type Draft,
+  type Entry,
+} from "../../../lib/draft";
 import { SAMPLE_ROOMS } from "../../../lib/sample-rooms";
+
+/** The day or days of one entry, as text. */
+export function entryDays(entry: Entry, { pattern, weekdays }: Draft) {
+  const first = formatThaiDate(entry.date);
+  if (pattern === "single" || entry.endDate === entry.date) return first;
+  const range = `${first} – ${formatThaiDate(entry.endDate)}`;
+  if (pattern !== "weekly") return range;
+  const days = [...weekdays].sort().map((day) => WEEKDAY_LABELS[day]);
+  return `${range} (ทุกวัน${days.join(", ")})`;
+}
 
 /** What step 1 chose, so the person need not go back to check. */
 export function BookingSummary({
@@ -11,7 +26,7 @@ export function BookingSummary({
   draft: Draft;
   fullForm: boolean;
 }) {
-  const { pattern, weekdays, details } = draft;
+  const { pattern, details } = draft;
   const label = PATTERNS.find((item) => item.id === pattern)!.label;
   const attendees = details.attendees
     ? `ผู้เข้าร่วม${fullForm ? "สูงสุด" : ""} ${details.attendees} คน`
@@ -24,27 +39,14 @@ export function BookingSummary({
         {entriesOf(draft).map((entry, index) => {
           const room = SAMPLE_ROOMS.find((item) => item.id === entry.roomId);
           if (!room) return null;
-          const lastDay =
-            pattern !== "single" && entry.endDate !== entry.date
-              ? ` – ${formatThaiDate(entry.endDate)}`
-              : "";
-          const days =
-            pattern === "weekly"
-              ? `ทุกวัน${[...weekdays]
-                  .sort()
-                  .map((day) => WEEKDAY_LABELS[day])
-                  .join(", ")}`
-              : null;
           return (
             <li key={index}>
               <p className="font-semibold">
-                รายการจอง: {room.name} • {formatThaiDate(entry.date)}
-                {lastDay}
+                รายการจอง: {room.name} • {entryDays(entry, draft)}
               </p>
               <p>
                 {[
                   label,
-                  days,
                   `${entry.start}–${entry.end} น.`,
                   `${room.building} ชั้น ${room.floor}`,
                   attendees,
