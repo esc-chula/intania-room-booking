@@ -98,9 +98,9 @@ export function DetailsStep({
             <Info aria-hidden className="size-5 shrink-0 text-primary" />
             <div>
               <p className="font-semibold">
-                ชื่อที่กรอกต้องตรงกับใบเปิดโครงการ
+                ชื่อที่กรอกต้องตรงกับชื่อในใบเปิดโครงการ
               </p>
-              <p>โปรดใช้ชื่อและรหัสตามเอกสารเปิดโครงการ</p>
+              <p>โปรดใช้ชื่อ–นามสกุลของผู้รับผิดชอบตามเอกสารเปิดโครงการ</p>
             </div>
           </div>
         ) : null}

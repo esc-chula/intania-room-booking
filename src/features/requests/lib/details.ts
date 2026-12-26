@@ -4,11 +4,7 @@ import { projectCodeError } from "@/domain/booking-rules";
 
 // The choices of step 2. The lists of departments and groups are samples until
 // OS gives the real ones (open question 37).
-export const SHORT_ORGANISATIONS = [
-  "นิสิตทั่วไป",
-  "กรุ๊ป",
-  "กิจกรรมของภาควิชา",
-];
+export const SHORT_ORGANISATIONS = ["นิสิตทั่วไป", "กรูป", "กิจกรรมของภาควิชา"];
 export const FULL_ORGANISATIONS = ["โครงการ", "ESC69", "ชมรม"];
 export const TITLES = ["นาย (Mr.)", "นางสาว (Ms.)", "อื่น ๆ"];
 export const YEARS = ["1", "2", "3", "4", "5 ขึ้นไป"];
@@ -124,7 +120,7 @@ export function detailsError(details: Details, fullForm: boolean) {
     studentIdError(details.studentId),
     required(details.year, "กรุณาเลือกชั้นปี"),
     required(details.department, "กรุณาเลือกภาควิชา"),
-    required(details.group, "กรุณาเลือกกรุป"),
+    required(details.group, "กรุณาเลือกกรูป"),
     phoneError(details.phone),
     emailError(details.email),
     englishNameError(details.englishName),
