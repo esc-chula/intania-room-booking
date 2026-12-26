@@ -16,8 +16,9 @@ import {
 } from "../../../lib/draft";
 import { SAMPLE_ROOMS } from "../../../lib/sample-rooms";
 import { Panel } from "../panel";
-import { SelectField, TimeFields } from "./time-fields";
-import { ToggleChip } from "./toggle-chip";
+import { Select } from "@/components/ui/select";
+import { TimeFields } from "./time-fields";
+import { ToggleChip } from "../toggle-chip";
 
 /** The chosen room and time, laid out for the booking pattern. */
 export function BookingSlots({
@@ -112,7 +113,7 @@ export function BookingSlots({
                         : "lg:grid-cols-5",
                   )}
                 >
-                  <SelectField
+                  <Select
                     label="ห้อง"
                     labelClassName={labelClassName}
                     aria-invalid={invalid}
