@@ -55,6 +55,11 @@ async function openDialog() {
   return within(await screen.findByRole("alertdialog"));
 }
 
+// Counts dialogs instead of expecting null: when an assertion on an element fails,
+// Bun 1.3.5 prints the whole React tree, which hangs the test.
+const dialogClosed = () =>
+  waitFor(() => expect(screen.queryAllByRole("alertdialog")).toHaveLength(0));
+
 const steps = () =>
   within(screen.getByRole("list"))
     .getAllByRole("listitem")
@@ -148,7 +153,7 @@ describe("cancelling", () => {
     renderRequest("3");
     const dialog = await openDialog();
     fireEvent.click(dialog.getByRole("button", { name: "กลับ" }));
-    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    await dialogClosed();
     expect(spy).not.toHaveBeenCalled();
     expect(cancelButton()).toBeInTheDocument();
   });
@@ -168,7 +173,7 @@ describe("cancelling", () => {
     const dialog = await openDialog();
     fireEvent.click(dialog.getByRole("button", { name: "ยกเลิกคำขอ" }));
     const heading = await screen.findByText("คำขอถูกยกเลิก");
-    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    await dialogClosed();
     await waitFor(() => expect(heading).toHaveFocus());
     expect(cancelButton()).toBeNull();
     detail.unmount();
@@ -197,7 +202,7 @@ describe("cancelling", () => {
     fireEvent.click(running);
     expect(spy).toHaveBeenCalledTimes(1);
     finish();
-    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    await dialogClosed();
   });
 
   it("keeps the dialog open and the request unchanged on a failure", async () => {
