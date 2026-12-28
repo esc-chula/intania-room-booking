@@ -3,7 +3,7 @@ import type {
   AvailabilityRoom,
   AvailabilityStatus,
 } from "@/domain/availability";
-import { timePart } from "./dates";
+import { timePart } from "@/lib/dates";
 
 // Booking cards in the week and day views use their own colours for approved
 // and pending (Weekly.svg, daily.svg). Conflicted and cancelled keep the badge

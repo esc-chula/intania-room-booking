@@ -34,6 +34,14 @@ Decisions the team needs before, or while, building. Add new ones here. When one
 | 35 | Can a person cancel a request after its date has passed? ESC3-6 lets pending and approved requests be cancelled and does not mention the date. | TBD | Yes, at any time (see `canCancel` in `src/domain/booking.ts`) |
 | 36 | What do users see as a request's ID and activity name once the API serves requests? Its `requests` table has a UUID and no short number, and no title: the closest are `project_name` and `purpose`. | TBD | The sample data's short ID and `project_name` (see `src/features/requests/lib/map-request.ts`) |
 
+## New request form
+
+| #   | Question                                                                                                                                                                              | Owner | Assumption until answered                                                                       |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | ----------------------------------------------------------------------------------------------- |
+| 36  | The request designs show an end time of 20:30, but Epic 1 story 3 closes rooms at 20:00 and story 10 asks for a remark past 20:00. Can people book past 20:00 without an OS override? | TBD   | No, the choices stop at 20:00 (16:00 at weekends)                                               |
+| 37  | What are the real choices for title, year, department and group in step 2, and is the group required of User B and of fourth years and above?                                         | TBD   | Sample lists in `src/features/requests/lib/details.ts`, all required                            |
+| 39  | Where do the room terms in step 3 come from, and where is the privacy (PDPA) notice to link to?                                                                                       | TBD   | Terms are sample data on the room; the notice is not linked. Sending is not connected to an API |
+
 ## Deployment
 
 | #   | Question                                                                                                                                                                                                                                             | Owner | Assumption until answered                                                                                                                                            |
@@ -68,4 +76,6 @@ Raised by [ADR 0003](adr/0003-desktop-layout.md): desktop renders the 1920 desig
 
 ## Answered
 
-None yet.
+| #   | Question                                                                | Answer                                            |
+| --- | ----------------------------------------------------------------------- | ------------------------------------------------- |
+| 34  | May ENG 100 floor 3 be booked 7 days ahead, as the request design says? | No. 14 days for every room (confirmed 2026-12-24) |

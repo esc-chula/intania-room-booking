@@ -1,11 +1,9 @@
-import { ScreenPlaceholder } from "@/components/layout/screen-placeholder";
+"use client";
+
+import { useSessionUser } from "@/features/auth/components/session-context";
+import { NewRequestForm } from "@/features/requests/components/new/new-request-form";
 
 export default function NewRequestPage() {
-  return (
-    <ScreenPlaceholder
-      title="สร้างคำขอใหม่"
-      epics="Epic 1 stories 1-10, Epic 5 story 1"
-      design={["User A - Create New Request.svg"]}
-    />
-  );
+  const user = useSessionUser();
+  return user ? <NewRequestForm user={user} /> : null;
 }

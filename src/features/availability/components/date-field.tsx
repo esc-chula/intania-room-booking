@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Calendar } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { displayToIso, isoToDisplay } from "../lib/dates";
+import { displayToIso, isoToDisplay } from "@/lib/dates";
 
 type DateFieldProps = {
   label: string;
