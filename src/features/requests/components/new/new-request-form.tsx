@@ -5,8 +5,10 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import type { SessionUser } from "@/domain/auth";
 import { earliestBookingDate } from "@/domain/booking-rules";
 import { todayInBangkok } from "@/lib/dates";
+import { detailsError } from "../../lib/details";
 import {
   emptyDraft,
   loadDraft,
@@ -14,19 +16,32 @@ import {
   saveDraft,
   type Draft,
 } from "../../lib/draft";
+import { DetailsStep } from "./details-step/details-step";
 import { RoomStep } from "./room-step/room-step";
 import { STEPS, Stepper } from "./stepper";
 
-const NEXT_LABELS = ["ถัดไป: ข้อมูลผู้จอง", "ถัดไป: ตรวจสอบข้อมูล"];
+const ROOM_HEADER = {
+  title: "สร้างคำขอใหม่",
+  text: "เลือกห้องและช่วงเวลาที่ต้องการใช้งาน จากนั้นกรอกข้อมูลผู้จอง",
+};
+const DETAILS_HEADER = {
+  title: "กรอกรายละเอียด",
+  text: "ข้อมูลจากบัญชีของคุณถูกกรอกให้แล้ว โปรดตรวจสอบก่อนดำเนินการต่อ",
+};
 
-export function NewRequestForm() {
+export function NewRequestForm({ user }: { user: SessionUser }) {
+  // User A has the short form. User B has the full one, which ADMIN previews.
+  const fullForm = user.role !== "USER_A";
   const [today] = useState(() => todayInBangkok());
   // Read after mount: the server has no sessionStorage.
   const [draft, setDraft] = useState<Draft | null>(null);
 
   useEffect(() => {
-    setDraft(loadDraft() ?? emptyDraft(earliestBookingDate(todayInBangkok())));
-  }, []);
+    setDraft(
+      loadDraft(user.id) ??
+        emptyDraft(earliestBookingDate(todayInBangkok()), user),
+    );
+  }, [user]);
   useEffect(() => {
     if (draft) saveDraft(draft);
   }, [draft]);
@@ -39,16 +54,20 @@ export function NewRequestForm() {
     );
   }
 
-  // Why each step is incomplete. Steps 2 and 3 are not built, so never complete.
+  // Why each step is incomplete. Step 3 is not built.
   const errors = [
     roomStepError(draft, today),
-    "ยังไม่ได้สร้างขั้นตอนนี้",
+    detailsError(draft.details, fullForm),
     null,
   ];
   const firstIncomplete = errors.findIndex((error) => error !== null);
   const reachable = firstIncomplete === -1 ? STEPS.length - 1 : firstIncomplete;
   // A saved step can stop being reachable, for example when its date passes.
   const step = Math.min(draft.step, reachable);
+  const header = step === 0 ? ROOM_HEADER : DETAILS_HEADER;
+  const roomNextLabel = fullForm
+    ? "ถัดไป: เลือกอุปกรณ์"
+    : "ถัดไป: ข้อมูลผู้จอง";
   const goTo = (next: number) => {
     setDraft({ ...draft, step: next });
     window.scrollTo({ top: 0 });
@@ -62,12 +81,14 @@ export function NewRequestForm() {
       )}
     >
       <header className="space-y-1.5">
-        <p className="text-[13px] font-medium text-primary">การจองห้อง</p>
+        {step === 0 ? (
+          <p className="text-[13px] font-medium text-primary">การจองห้อง</p>
+        ) : null}
         <h1 className="text-2xl font-semibold text-strong md:text-3xl">
-          สร้างคำขอใหม่
+          {header.title}
         </h1>
         <p className="text-sm font-normal text-muted-foreground">
-          เลือกห้องและช่วงเวลาที่ต้องการใช้งาน จากนั้นกรอกข้อมูลผู้จอง
+          {header.text}
         </p>
       </header>
 
@@ -75,6 +96,8 @@ export function NewRequestForm() {
 
       {step === 0 ? (
         <RoomStep draft={draft} today={today} onChange={setDraft} />
+      ) : step === 1 ? (
+        <DetailsStep draft={draft} fullForm={fullForm} onChange={setDraft} />
       ) : (
         <p className="rounded-lg border bg-card p-6 text-sm text-muted-foreground">
           ขั้นตอน “{STEPS[step]}” ยังไม่ได้สร้าง
@@ -82,11 +105,6 @@ export function NewRequestForm() {
       )}
 
       <div className="sticky bottom-0 -mx-4 border-t bg-background px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:static lg:mx-0 lg:border-0 lg:p-0">
-        {errors[step] ? (
-          <p className="mb-2 text-right text-sm text-muted-foreground">
-            {errors[step]}
-          </p>
-        ) : null}
         <div className="flex justify-between gap-2">
           {step === 0 ? (
             <Button asChild variant="outline" className="bg-card lg:h-11">
@@ -111,7 +129,7 @@ export function NewRequestForm() {
               onClick={() => goTo(step + 1)}
               className="lg:h-11"
             >
-              {NEXT_LABELS[step]}
+              {step === 0 ? roomNextLabel : "ถัดไป"}
               <ArrowRight aria-hidden />
             </Button>
           ) : null}

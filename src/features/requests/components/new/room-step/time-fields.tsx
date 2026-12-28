@@ -1,29 +1,5 @@
-import { useId, type ComponentProps } from "react";
-import { Select } from "@/components/ui/select";
 import { timeSlots, type TimeSlot } from "@/domain/booking-rules";
-import { cn } from "@/lib/utils";
-
-export function SelectField({
-  label,
-  labelClassName,
-  ...props
-}: ComponentProps<typeof Select> & {
-  label: string;
-  labelClassName?: string;
-}) {
-  const id = useId();
-  return (
-    <div className="flex flex-col gap-2">
-      <label
-        htmlFor={id}
-        className={cn("text-sm leading-6 font-medium", labelClassName)}
-      >
-        {label}
-      </label>
-      <Select id={id} {...props} />
-    </div>
-  );
-}
+import { Select } from "@/components/ui/select";
 
 /** The start and end pickers, offering the half hours open on the date. */
 export function TimeFields({
@@ -49,7 +25,7 @@ export function TimeFields({
 
   return (
     <>
-      <SelectField
+      <Select
         label="เวลาเริ่ม"
         value={value.start}
         aria-invalid={invalid}
@@ -58,7 +34,7 @@ export function TimeFields({
         onValueChange={(start) => onChange({ start })}
         options={options(value.start)}
       />
-      <SelectField
+      <Select
         label="เวลาสิ้นสุด"
         value={value.end}
         aria-invalid={invalid}

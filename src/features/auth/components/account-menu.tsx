@@ -41,6 +41,8 @@ export function AccountMenu() {
     // then record "signed out" so /login does not read a stale user and send
     // them straight back to the home page.
     queryClient.clear();
+    // Unsent forms hold personal data.
+    sessionStorage.clear();
     queryClient.setQueryData(SESSION_KEY, null);
     router.replace("/login");
   }
