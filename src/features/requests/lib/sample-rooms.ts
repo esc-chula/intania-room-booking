@@ -13,6 +13,8 @@ export type Room = {
   status: LocationStatus;
   /** Condition for entering the room, shown in its details. */
   notice?: string;
+  /** Rules of this room, agreed to before sending. */
+  terms?: string;
 };
 
 export const BUILDINGS = ["อาคารวิศวกรรม 100 ปี", "อาคารวิศวกรรม 3"];
@@ -28,6 +30,8 @@ const eng100 = (number: string): Room => ({
   equipment: EQUIPMENT,
   status: "vacant",
   notice: "กรอกชื่อ–นามสกุลภาษาอังกฤษเพื่อสแกนเข้า ENG 100 ชั้น 3",
+  terms:
+    "ต้องใช้ชื่อภาษาอังกฤษตรงกับบัญชีสำหรับสแกนเข้าอาคาร ห้ามนำอาหารเข้าห้อง และจัดโต๊ะเก้าอี้คืนตามเดิมก่อนออก",
 });
 
 const eng3 = (

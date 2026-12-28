@@ -17,6 +17,7 @@ import {
   type Draft,
 } from "../../lib/draft";
 import { DetailsStep } from "./details-step/details-step";
+import { AGREEMENTS, ReviewStep } from "./review-step/review-step";
 import { RoomStep } from "./room-step/room-step";
 import { STEPS, Stepper } from "./stepper";
 
@@ -29,12 +30,21 @@ const DETAILS_HEADER = {
   text: "ข้อมูลจากบัญชีของคุณถูกกรอกให้แล้ว โปรดตรวจสอบก่อนดำเนินการต่อ",
 };
 
+const REVIEW_HEADER = {
+  title: "ตรวจสอบข้อมูลก่อนส่งคำขอ",
+  text: "โปรดตรวจสอบรายละเอียดให้ครบถ้วน การส่งคำขอยังไม่ถือเป็นการอนุมัติการใช้ห้อง",
+};
+
 export function NewRequestForm({ user }: { user: SessionUser }) {
   // User A has the short form. User B has the full one, which ADMIN previews.
   const fullForm = user.role !== "USER_A";
   const [today] = useState(() => todayInBangkok());
   // Read after mount: the server has no sessionStorage.
   const [draft, setDraft] = useState<Draft | null>(null);
+
+  // Not saved: agreeing is done again each time the review is opened.
+  const [agreed, setAgreed] = useState<string[]>([]);
+  const [sendTried, setSendTried] = useState(false);
 
   useEffect(() => {
     setDraft(
@@ -54,7 +64,7 @@ export function NewRequestForm({ user }: { user: SessionUser }) {
     );
   }
 
-  // Why each step is incomplete. Step 3 is not built.
+  // Why each step is incomplete.
   const errors = [
     roomStepError(draft, today),
     detailsError(draft.details, fullForm),
@@ -64,12 +74,17 @@ export function NewRequestForm({ user }: { user: SessionUser }) {
   const reachable = firstIncomplete === -1 ? STEPS.length - 1 : firstIncomplete;
   // A saved step can stop being reachable, for example when its date passes.
   const step = Math.min(draft.step, reachable);
-  const header = step === 0 ? ROOM_HEADER : DETAILS_HEADER;
+  // Stay where the form was sent back to. Keeping the old number would jump
+  // forward by itself as soon as the last missing answer is typed.
+  if (step !== draft.step) setDraft({ ...draft, step });
+  const header = [ROOM_HEADER, DETAILS_HEADER, REVIEW_HEADER][step]!;
   const roomNextLabel = fullForm
     ? "ถัดไป: เลือกอุปกรณ์"
     : "ถัดไป: ข้อมูลผู้จอง";
   const goTo = (next: number) => {
     setDraft({ ...draft, step: next });
+    setAgreed([]);
+    setSendTried(false);
     window.scrollTo({ top: 0 });
   };
 
@@ -99,12 +114,21 @@ export function NewRequestForm({ user }: { user: SessionUser }) {
       ) : step === 1 ? (
         <DetailsStep draft={draft} fullForm={fullForm} onChange={setDraft} />
       ) : (
-        <p className="rounded-lg border bg-card p-6 text-sm text-muted-foreground">
-          ขั้นตอน “{STEPS[step]}” ยังไม่ได้สร้าง
-        </p>
+        <ReviewStep
+          draft={draft}
+          fullForm={fullForm}
+          agreed={agreed}
+          onAgree={setAgreed}
+        />
       )}
 
       <div className="sticky bottom-0 -mx-4 border-t bg-background px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:static lg:mx-0 lg:border-0 lg:p-0">
+        {sendTried ? (
+          <p role="alert" className="mb-2 text-right text-sm text-primary">
+            ยังส่งคำขอไม่ได้ เพราะระบบรับคำขอยังไม่เชื่อมต่อ
+            คำตอบของคุณยังอยู่ในแบบฟอร์ม
+          </p>
+        ) : null}
         <div className="flex justify-between gap-2">
           {step === 0 ? (
             <Button asChild variant="outline" className="bg-card lg:h-11">
@@ -132,7 +156,16 @@ export function NewRequestForm({ user }: { user: SessionUser }) {
               {step === 0 ? roomNextLabel : "ถัดไป"}
               <ArrowRight aria-hidden />
             </Button>
-          ) : null}
+          ) : (
+            <Button
+              disabled={agreed.length < AGREEMENTS.length}
+              onClick={() => setSendTried(true)}
+              className="lg:h-11"
+            >
+              ยืนยันและส่งคำขอ
+              <ArrowRight aria-hidden />
+            </Button>
+          )}
         </div>
       </div>
     </div>
