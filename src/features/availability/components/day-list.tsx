@@ -12,7 +12,7 @@ import {
   timeLabel,
   visibleStatus,
 } from "../lib/events";
-import { datesBetween, formatRange } from "../lib/dates";
+import { datesBetween, formatRange } from "@/lib/dates";
 
 type DayListProps = {
   /** The one date to show. */

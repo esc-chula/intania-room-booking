@@ -3,7 +3,7 @@ import type {
   AvailabilityStatus,
 } from "@/domain/availability";
 import { cn } from "@/lib/utils";
-import { dayOfMonth, datesBetween, inRange, weekdayLabel } from "../lib/dates";
+import { dayOfMonth, datesBetween, inRange, weekdayLabel } from "@/lib/dates";
 import { buildingLabel } from "../lib/buildings";
 import {
   EVENT_BORDERS,
