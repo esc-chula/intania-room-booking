@@ -15,7 +15,8 @@ type AppShellProps = {
 // Mobile-first: the sidebar becomes a scrolling top bar below lg (1024px). From
 // lg up, DesktopCanvas renders this whole view at the fixed 1920px design width
 // and scales it to fit (ADR 0003), so the sidebar is the design's 280px and the
-// content inset its 48px, not viewport percentages.
+// content inset its 48px, not viewport percentages. The desktop min height undoes
+// the canvas scale, so the sidebar reaches the bottom of the window.
 export function AppShell({
   subtitle,
   navigation,
@@ -24,7 +25,7 @@ export function AppShell({
 }: AppShellProps) {
   return (
     <DesktopCanvas>
-      <div className="min-h-dvh lg:flex">
+      <div className="min-h-dvh lg:flex lg:min-h-[calc(100dvh/var(--canvas-scale,1))]">
         <aside className="space-y-3 bg-sidebar p-3 text-sidebar-foreground lg:w-70 lg:shrink-0 lg:space-y-6 lg:px-6 lg:pt-8 lg:pb-6 2xl:space-y-8 2xl:pt-12 2xl:pb-8">
           <div className="lg:space-y-5 lg:text-center 2xl:space-y-8">
             <Logo onDark className="hidden size-9 lg:mx-auto lg:block" />

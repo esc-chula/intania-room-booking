@@ -1,11 +1,11 @@
-import { ScreenPlaceholder } from "@/components/layout/screen-placeholder";
+import { PageHeader } from "@/components/layout/page-header";
+import { RequestListView } from "@/features/requests/components/request-list-view";
 
 export default function RequestHistoryPage() {
   return (
-    <ScreenPlaceholder
-      title="ประวัติคำขอ"
-      epics="Epic 3 story 2"
-      design={["User A & B - History Request.svg"]}
-    />
+    <div className="space-y-6">
+      <PageHeader title="ประวัติคำขอ" />
+      <RequestListView />
+    </div>
   );
 }

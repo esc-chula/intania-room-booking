@@ -1,11 +1,16 @@
-import { ScreenPlaceholder } from "@/components/layout/screen-placeholder";
+import { PageHeader } from "@/components/layout/page-header";
+import { RequestDetailView } from "@/features/requests/components/request-detail-view";
 
-export default function RequestDetailPage() {
+export default async function RequestDetailPage({
+  params,
+}: {
+  params: Promise<{ requestId: string }>;
+}) {
+  const requestId = decodeURIComponent((await params).requestId);
   return (
-    <ScreenPlaceholder
-      title="รายละเอียดคำขอ"
-      epics="Epic 1 story 5"
-      design={["User A & B - History Request.svg"]}
-    />
+    <div className="space-y-6">
+      <PageHeader title={`รายละเอียดคำขอ #${requestId}`} />
+      <RequestDetailView requestId={requestId} />
+    </div>
   );
 }
