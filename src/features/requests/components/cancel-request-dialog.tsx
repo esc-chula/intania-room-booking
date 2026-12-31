@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/dialog";
 import { canCancel } from "@/domain/booking";
 import { useCancelRequest } from "../hooks";
-import { BUTTON_STATES } from "../lib/interaction";
+import { BUTTON_STATES } from "@/lib/interaction";
 import type { BookingRequest } from "../lib/requests";
 
 type CancelRequestDialogProps = {

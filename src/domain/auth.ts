@@ -1,3 +1,5 @@
+import type { UserRole } from "./booking";
+
 export const API_ROLES = ["USER_A", "USER_B", "OS", "ADMIN"] as const;
 export type ApiRole = (typeof API_ROLES)[number];
 
@@ -18,6 +20,10 @@ export function canAccess(role: ApiRole, area: Area) {
 
 export const homeFor = (role: ApiRole) =>
   role === "OS" || role === "ADMIN" ? "/os" : "/home";
+
+/** Which booking screens a person gets. ADMIN books as User B. */
+export const bookerType = (role: ApiRole): Exclude<UserRole, "os"> =>
+  role === "USER_A" ? "user-a" : "user-b";
 
 export function displayName(user: SessionUser) {
   return `${user.firstName} ${user.lastName}`.trim() || user.email;

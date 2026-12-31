@@ -1,22 +1,17 @@
-import Link from "next/link";
-import { Plus } from "lucide-react";
-import { ScreenPlaceholder } from "@/components/layout/screen-placeholder";
-import { Button } from "@/components/ui/button";
+"use client";
+
+import { useSessionUser } from "@/features/auth/components/session-context";
+import { HomeView } from "@/features/home/components/home-view";
+import { NotificationsDialog } from "@/features/requests/components/notifications-dialog";
+import { RecentRequests } from "@/features/requests/components/recent-requests";
 
 export default function UserHomePage() {
-  return (
-    <div className="space-y-4">
-      <ScreenPlaceholder
-        title="หน้าหลัก"
-        epics="Epic 1 story 1, Epic 3 story 3"
-        design={["User A - home.svg", "User B - home.svg"]}
-      />
-      <Button asChild>
-        <Link href="/requests/new">
-          <Plus aria-hidden />
-          สร้างคำขอใหม่
-        </Link>
-      </Button>
-    </div>
-  );
+  const user = useSessionUser();
+  return user ? (
+    <HomeView
+      user={user}
+      bell={<NotificationsDialog />}
+      recentRequests={<RecentRequests />}
+    />
+  ) : null;
 }

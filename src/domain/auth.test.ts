@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { canAccess, displayName, homeFor } from "./auth";
+import { bookerType, canAccess, displayName, homeFor } from "./auth";
 
 describe("auth domain", () => {
   it("keeps users out of OS pages and OS out of user pages", () => {
@@ -35,5 +35,13 @@ describe("auth domain", () => {
     expect(displayName({ ...base, firstName: "Sira", lastName: "S" })).toBe(
       "Sira S",
     );
+  });
+});
+
+describe("bookerType", () => {
+  it("gives only USER_A the short version", () => {
+    expect(bookerType("USER_A")).toBe("user-a");
+    expect(bookerType("USER_B")).toBe("user-b");
+    expect(bookerType("ADMIN")).toBe("user-b");
   });
 });

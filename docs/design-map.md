@@ -27,16 +27,16 @@ The EPIC scopes Sprint 0 to Epic 3 stories 1-2 and Epic 4, as dashboards that he
 
 ## User A and B
 
-| Route                     | Screen                                      | Design file                        | Requirement                         |
-| ------------------------- | ------------------------------------------- | ---------------------------------- | ----------------------------------- |
-| `/login`                  | Sign in (Google button, not the CUNET form) | none (no design file)              | Open question 2, ADR 0002           |
-| `/home`                   | Home for User A, notification dialog        | `User A - home.svg`                | Epic 3 story 3                      |
-| `/home`                   | Home for User B, 5 service cards            | `User B - home.svg`                | Epic 1 story 1, Epic 3 story 3      |
-| `/requests`               | ประวัติคำขอ                                 | `User A & B - History Request.svg` | Epic 3 story 2                      |
-| `/requests/[requestId]`   | Request detail with progress                | `User A & B - History Request.svg` | Epic 1 story 5                      |
-| `/requests/new`           | User A form: 3 steps                        | `User A - Create New Request.svg`  | Epic 1 stories 1-10, Epic 5 story 1 |
-| `/requests/new/[service]` | User B forms, one for each service          | `User B -  Create New Request.svg` | Epic 1 stories 1-10                 |
-| `/profile`                | บัญชีผู้ใช้                                 | `User A & B - Profile.svg`         | Epic 1 story 6                      |
+| Route                     | Screen                                                          | Design file                        | Requirement                         |
+| ------------------------- | --------------------------------------------------------------- | ---------------------------------- | ----------------------------------- |
+| `/login`                  | Sign in (Google button, not the CUNET form)                     | none (no design file)              | Open question 2, ADR 0002           |
+| `/home`                   | Home for User A, notification dialog                            | `User A - home.svg`                | Epic 3 story 3                      |
+| `/home`                   | Home for User B and ADMIN, 5 service cards, notification dialog | `User B - home.svg`                | Epic 1 story 1, Epic 3 story 3      |
+| `/requests`               | ประวัติคำขอ                                                     | `User A & B - History Request.svg` | Epic 3 story 2                      |
+| `/requests/[requestId]`   | Request detail with progress                                    | `User A & B - History Request.svg` | Epic 1 story 5                      |
+| `/requests/new`           | User A form: 3 steps                                            | `User A - Create New Request.svg`  | Epic 1 stories 1-10, Epic 5 story 1 |
+| `/requests/new/[service]` | User B forms, one for each service                              | `User B -  Create New Request.svg` | Epic 1 stories 1-10                 |
+| `/profile`                | บัญชีผู้ใช้                                                     | `User A & B - Profile.svg`         | Epic 1 story 6                      |
 
 `[service]` is one of `location-equipment`, `equipment`, `parking`, `traffic-route`, `other` (see `src/config/services.ts`).
 

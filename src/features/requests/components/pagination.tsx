@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BUTTON_STATES } from "../lib/interaction";
+import { BUTTON_STATES } from "@/lib/interaction";
 
 const MAX_PAGES = 4;
 

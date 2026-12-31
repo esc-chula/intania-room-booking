@@ -4,7 +4,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { BOOKING_TYPE_LABELS, toRequesterStatus } from "@/domain/booking";
 import { cn } from "@/lib/utils";
 import { formatTimes } from "../lib/format";
-import { SURFACE_STATES } from "../lib/interaction";
+import { SURFACE_STATES } from "@/lib/interaction";
 import type { BookingRequest } from "../lib/requests";
 import { SlotDates } from "./slot-dates";
 

@@ -23,7 +23,7 @@ import {
 } from "@/domain/booking";
 import { cn } from "@/lib/utils";
 import { formatMonth } from "../lib/format";
-import { BUTTON_STATES, CHIP_STATES, SURFACE_STATES } from "../lib/interaction";
+import { BUTTON_STATES, CHIP_STATES, SURFACE_STATES } from "@/lib/interaction";
 import type { RequestPage, RequestQuery, RequestSort } from "../lib/requests";
 
 const STATUSES: RequesterStatus[] = ["pending", "approved", "cancelled"];

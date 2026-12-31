@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { toRequesterStatus, type RequesterStatus } from "@/domain/booking";
 import { useRequest } from "../hooks";
 import { formatTimes } from "../lib/format";
-import { BUTTON_STATES } from "../lib/interaction";
+import { BUTTON_STATES } from "@/lib/interaction";
 import type { BookingRequest } from "../lib/requests";
 import { CancelRequestDialog } from "./cancel-request-dialog";
 import { RequestTimeline } from "./request-timeline";

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRequests } from "../hooks";
-import { BUTTON_STATES } from "../lib/interaction";
+import { BUTTON_STATES } from "@/lib/interaction";
 import {
   DEFAULT_REQUEST_QUERY,
   PAGE_SIZE,

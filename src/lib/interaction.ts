@@ -1,5 +1,6 @@
-// Shared by every clickable part of the request screens. A disabled Button takes
-// no pointer events, so it keeps the default cursor and shows none of these.
+// Shared by the clickable parts of the home and request screens. A disabled
+// Button takes no pointer events, so it keeps the default cursor and shows none
+// of these.
 const CLICKABLE =
   "cursor-pointer transition duration-150 motion-reduce:transition-none";
 
